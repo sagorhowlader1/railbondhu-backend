@@ -47,8 +47,10 @@ function createFakeServer() {
       return server;
     }),
     close: vi.fn((cb) => {
-      if (cb) cb();
+      server.closeCallback = cb;
+      return server;
     }),
+    closeCallback: undefined,
     emit(event, arg) {
       handlers[event]?.(arg);
     },
@@ -232,12 +234,15 @@ describe("server startup", () => {
     sigterm[1]();
     expect(hoisted.logger.info).toHaveBeenCalledWith({ signal: "SIGTERM" }, "shutting down");
     expect(fakeServer.close).toHaveBeenCalledTimes(1);
+    expect(exit).not.toHaveBeenCalled();
+
+    fakeServer.closeCallback();
     expect(exit).toHaveBeenCalledWith(0);
 
     sigint[1]();
-    expect(hoisted.logger.info).toHaveBeenCalledWith({ signal: "SIGINT" }, "shutting down");
-    expect(fakeServer.close).toHaveBeenCalledTimes(2);
-    expect(exit).toHaveBeenCalledWith(0);
+    expect(fakeServer.close).toHaveBeenCalledTimes(1);
+    expect(exit).toHaveBeenCalledTimes(1);
+    expect(hoisted.logger.info).not.toHaveBeenCalledWith({ signal: "SIGINT" }, "shutting down");
   });
 
   it("does not register signal handlers when startup fails before listening", async () => {

@@ -35,9 +35,24 @@ export async function startServer({
   const app = createServerApp();
   const server = await listen(app, port);
 
+  let shuttingDown = false;
   const shutdown = (signal) => {
+    if (shuttingDown) return;
+    shuttingDown = true;
     log.info({ signal }, "shutting down");
-    server.close(() => exit(0));
+    try {
+      server.close((err) => {
+        if (err) {
+          log.error({ err, signal }, "shutdown failed");
+          exit(1);
+          return;
+        }
+        exit(0);
+      });
+    } catch (err) {
+      log.error({ err, signal }, "shutdown failed");
+      exit(1);
+    }
   };
 
   process.on("SIGTERM", () => shutdown("SIGTERM"));

@@ -237,7 +237,9 @@ describe("server startup", () => {
     expect(exit).not.toHaveBeenCalled();
 
     fakeServer.closeCallback();
-    expect(exit).toHaveBeenCalledWith(0);
+    await vi.waitFor(() => {
+      expect(exit).toHaveBeenCalledWith(0);
+    });
 
     sigint[1]();
     expect(fakeServer.close).toHaveBeenCalledTimes(1);

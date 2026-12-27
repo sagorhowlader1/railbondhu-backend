@@ -133,9 +133,10 @@ describe("server shutdown lifecycle", () => {
     expect(hoisted.logger.info).toHaveBeenCalledTimes(2); // api listening + shutting down
 
     fakeServer.closeCallback();
-
-    expect(exit).toHaveBeenCalledTimes(1);
-    expect(exit).toHaveBeenCalledWith(0);
+    await vi.waitFor(() => {
+      expect(exit).toHaveBeenCalledTimes(1);
+      expect(exit).toHaveBeenCalledWith(0);
+    });
 
     sigint();
     expect(fakeServer.close).toHaveBeenCalledTimes(1);
@@ -157,7 +158,7 @@ describe("server shutdown lifecycle", () => {
     expect(hoisted.logger.info).toHaveBeenCalledTimes(2);
   });
 
-  it("exits with code 0 only after server.close callback executes", async () => {
+  it("exits with code 0 only after server.close callback executes and db disconnect succeeds", async () => {
     const exit = vi.fn();
     await startListeningServer({ exit });
 
@@ -166,11 +167,112 @@ describe("server shutdown lifecycle", () => {
 
     expect(fakeServer.close).toHaveBeenCalledTimes(1);
     expect(exit).not.toHaveBeenCalled();
+    expect(hoisted.disconnectDatabase).not.toHaveBeenCalled();
 
     fakeServer.closeCallback();
 
+    await vi.waitFor(() => {
+      expect(hoisted.disconnectDatabase).toHaveBeenCalledTimes(1);
+    });
+    await vi.waitFor(() => {
+      expect(exit).toHaveBeenCalledTimes(1);
+      expect(exit).toHaveBeenCalledWith(0);
+    });
+  });
+
+  it("does not disconnect database before server close callback", async () => {
+    const exit = vi.fn();
+    await startListeningServer({ exit });
+
+    const sigterm = registeredSignals.find(([event]) => event === "SIGTERM")[1];
+    sigterm();
+
+    expect(fakeServer.close).toHaveBeenCalledTimes(1);
+    expect(hoisted.disconnectDatabase).not.toHaveBeenCalled();
+    expect(exit).not.toHaveBeenCalled();
+  });
+
+  it("disconnects database after successful server close and then exits 0", async () => {
+    const exit = vi.fn();
+    await startListeningServer({ exit });
+
+    const sigterm = registeredSignals.find(([event]) => event === "SIGTERM")[1];
+    sigterm();
+    fakeServer.closeCallback();
+
+    await vi.waitFor(() => {
+      expect(hoisted.disconnectDatabase).toHaveBeenCalledTimes(1);
+      expect(exit).toHaveBeenCalledWith(0);
+    });
+    expect(hoisted.disconnectDatabase).toHaveBeenCalledTimes(1);
     expect(exit).toHaveBeenCalledTimes(1);
-    expect(exit).toHaveBeenCalledWith(0);
+  });
+
+  it("logs database disconnect rejection and exits with code 1", async () => {
+    const exit = vi.fn();
+    const err = new Error("disconnect failed");
+    hoisted.disconnectDatabase.mockRejectedValueOnce(err);
+    await startListeningServer({ exit });
+
+    const sigterm = registeredSignals.find(([event]) => event === "SIGTERM")[1];
+    sigterm();
+    fakeServer.closeCallback();
+
+    await vi.waitFor(() => {
+      expect(exit).toHaveBeenCalledWith(1);
+    });
+    expect(hoisted.logger.error).toHaveBeenCalledWith({ err, signal: "SIGTERM" }, "shutdown failed");
+    expect(exit).toHaveBeenCalledTimes(1);
+    expect(exit).not.toHaveBeenCalledWith(0);
+  });
+
+  it("logs synchronous database disconnect throw and exits with code 1", async () => {
+    const exit = vi.fn();
+    const err = new Error("disconnect threw");
+    hoisted.disconnectDatabase.mockImplementationOnce(() => {
+      throw err;
+    });
+    await startListeningServer({ exit });
+
+    const sigint = registeredSignals.find(([event]) => event === "SIGINT")[1];
+    sigint();
+    fakeServer.closeCallback();
+
+    await vi.waitFor(() => {
+      expect(exit).toHaveBeenCalledWith(1);
+    });
+    expect(hoisted.logger.error).toHaveBeenCalledWith({ err, signal: "SIGINT" }, "shutdown failed");
+    expect(exit).toHaveBeenCalledTimes(1);
+    expect(exit).not.toHaveBeenCalledWith(0);
+  });
+
+  it("does not duplicate cleanup or exit when signals repeat during database cleanup", async () => {
+    const exit = vi.fn();
+    let resolveDisconnect;
+    hoisted.disconnectDatabase.mockImplementationOnce(
+      () => new Promise((resolve) => { resolveDisconnect = resolve; }),
+    );
+    await startListeningServer({ exit });
+
+    const sigterm = registeredSignals.find(([event]) => event === "SIGTERM")[1];
+    const sigint = registeredSignals.find(([event]) => event === "SIGINT")[1];
+
+    sigterm();
+    fakeServer.closeCallback();
+    sigint();
+    sigterm();
+
+    expect(fakeServer.close).toHaveBeenCalledTimes(1);
+    await vi.waitFor(() => {
+      expect(hoisted.disconnectDatabase).toHaveBeenCalledTimes(1);
+    });
+    expect(exit).not.toHaveBeenCalled();
+
+    resolveDisconnect();
+    await vi.waitFor(() => {
+      expect(exit).toHaveBeenCalledWith(0);
+    });
+    expect(exit).toHaveBeenCalledTimes(1);
   });
 
   it("logs close callback error and exits with code 1", async () => {
@@ -202,6 +304,19 @@ describe("server shutdown lifecycle", () => {
     expect(exit).not.toHaveBeenCalledWith(0);
   });
 
+  it("prevents database disconnect when server close callback reports error", async () => {
+    const exit = vi.fn();
+    await startListeningServer({ exit });
+
+    const sigterm = registeredSignals.find(([event]) => event === "SIGTERM")[1];
+    sigterm();
+    fakeServer.closeCallback(new Error("close failed"));
+
+    expect(hoisted.disconnectDatabase).not.toHaveBeenCalled();
+    expect(exit).toHaveBeenCalledWith(1);
+    expect(exit).not.toHaveBeenCalledWith(0);
+  });
+
   it("does not trigger another close or exit after a failed close when signals repeat", async () => {
     const exit = vi.fn();
     await startListeningServer({ exit });
@@ -219,6 +334,7 @@ describe("server shutdown lifecycle", () => {
     expect(exit).toHaveBeenCalledTimes(1);
     expect(exit).toHaveBeenCalledWith(1);
     expect(exit).not.toHaveBeenCalledWith(0);
+    expect(hoisted.disconnectDatabase).not.toHaveBeenCalled();
   });
 
   it("logs synchronous server.close throw and keeps shutdown idempotent", async () => {
@@ -244,6 +360,22 @@ describe("server shutdown lifecycle", () => {
 
     expect(fakeServer.close).toHaveBeenCalledTimes(1);
     expect(exit).toHaveBeenCalledTimes(1);
+  });
+
+  it("prevents database disconnect when server.close throws synchronously", async () => {
+    const exit = vi.fn();
+    await startListeningServer({ exit });
+
+    const sigterm = registeredSignals.find(([event]) => event === "SIGTERM")[1];
+    fakeServer.close.mockImplementation(() => {
+      throw new Error("close threw");
+    });
+
+    sigterm();
+
+    expect(hoisted.disconnectDatabase).not.toHaveBeenCalled();
+    expect(exit).toHaveBeenCalledWith(1);
+    expect(exit).not.toHaveBeenCalledWith(0);
   });
 
   it("registers signal handlers only after successful HTTP listening", async () => {
@@ -283,5 +415,76 @@ describe("server shutdown lifecycle", () => {
     await expect(startServer({ exit: vi.fn() })).rejects.toBe(err);
 
     expect(registeredSignals).toHaveLength(0);
+  });
+
+  it("uses injected disconnect on startServer shutdown and waits for it before exit(0)", async () => {
+    const exit = vi.fn();
+    let resolveDisconnect;
+    const customDisconnect = vi.fn(() => new Promise((resolve) => { resolveDisconnect = resolve; }));
+    app.listen.mockImplementation(() => {
+      queueMicrotask(() => fakeServer.emit("listening"));
+      return fakeServer;
+    });
+
+    const { startServer } = await import("../src/server.js");
+    await startServer({ exit, disconnect: customDisconnect });
+
+    const sigterm = registeredSignals.find(([event]) => event === "SIGTERM")[1];
+    sigterm();
+    fakeServer.closeCallback();
+
+    await vi.waitFor(() => {
+      expect(customDisconnect).toHaveBeenCalledTimes(1);
+    });
+    expect(hoisted.disconnectDatabase).not.toHaveBeenCalled();
+    expect(exit).not.toHaveBeenCalled();
+
+    sigterm();
+    expect(customDisconnect).toHaveBeenCalledTimes(1);
+
+    resolveDisconnect();
+    await vi.waitFor(() => {
+      expect(exit).toHaveBeenCalledTimes(1);
+      expect(exit).toHaveBeenCalledWith(0);
+    });
+    expect(hoisted.disconnectDatabase).not.toHaveBeenCalled();
+    expect(exit).toHaveBeenCalledTimes(1);
+  });
+
+  it("uses injected disconnect during successful runServer shutdown", async () => {
+    const exit = vi.fn();
+    let resolveDisconnect;
+    const customDisconnect = vi.fn(() => new Promise((resolve) => { resolveDisconnect = resolve; }));
+
+    app.listen.mockImplementation(() => {
+      queueMicrotask(() => fakeServer.emit("listening"));
+      return fakeServer;
+    });
+
+    const { runServer } = await import("../src/server.js");
+    const server = await runServer({ exit, disconnect: customDisconnect });
+
+    expect(server).toBe(fakeServer);
+
+    const sigterm = registeredSignals.find(([event]) => event === "SIGTERM")[1];
+    sigterm();
+    fakeServer.closeCallback();
+
+    await vi.waitFor(() => {
+      expect(customDisconnect).toHaveBeenCalledTimes(1);
+    });
+    expect(hoisted.disconnectDatabase).not.toHaveBeenCalled();
+    expect(exit).not.toHaveBeenCalled();
+
+    sigterm();
+    expect(customDisconnect).toHaveBeenCalledTimes(1);
+
+    resolveDisconnect();
+    await vi.waitFor(() => {
+      expect(exit).toHaveBeenCalledTimes(1);
+      expect(exit).toHaveBeenCalledWith(0);
+    });
+    expect(hoisted.disconnectDatabase).not.toHaveBeenCalled();
+    expect(exit).toHaveBeenCalledTimes(1);
   });
 });

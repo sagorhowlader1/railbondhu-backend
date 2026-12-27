@@ -27,6 +27,7 @@ function listen(app, port) {
 export async function startServer({
   port = env.PORT,
   connect = connectDatabase,
+  disconnect = disconnectDatabase,
   createServerApp = createApp,
   log = logger,
   exit = process.exit,
@@ -47,7 +48,15 @@ export async function startServer({
           exit(1);
           return;
         }
-        exit(0);
+        Promise.resolve()
+          .then(() => disconnect())
+          .then(() => {
+            exit(0);
+          })
+          .catch((cleanupErr) => {
+            log.error({ err: cleanupErr, signal }, "shutdown failed");
+            exit(1);
+          });
       });
     } catch (err) {
       log.error({ err, signal }, "shutdown failed");
@@ -69,7 +78,7 @@ export async function runServer({
   exit = process.exit,
 } = {}) {
   try {
-    return await startServer({ connect, createServerApp: createApp, log, exit });
+    return await startServer({ connect, disconnect, createServerApp: createApp, log, exit });
   } catch (err) {
     log.error({ err }, "startup failed");
     try {

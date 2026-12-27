@@ -6,3 +6,6 @@ dist/
 coverage/
 logs/
 *.log
+prisma/*.db
+prisma/*.db-journal
+*.tsbuildinfo

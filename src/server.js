@@ -31,6 +31,7 @@ export async function startServer({
   createServerApp = createApp,
   log = logger,
   exit = process.exit,
+  timeoutMs = env.SHUTDOWN_TIMEOUT_MS,
 } = {}) {
   await connect();
   const app = createServerApp();
@@ -41,26 +42,43 @@ export async function startServer({
     if (shuttingDown) return;
     shuttingDown = true;
     log.info({ signal }, "shutting down");
+
+    let finished = false;
+    const timer = setTimeout(() => {
+      if (finished) return;
+      finished = true;
+      log.error({ signal, timeoutMs }, "shutdown timed out");
+      exit(1);
+    }, timeoutMs);
+
+    const finish = (code, err) => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      if (err) {
+        log.error({ err, signal }, "shutdown failed");
+      }
+      exit(code);
+    };
+
     try {
       server.close((err) => {
+        if (finished) return;
         if (err) {
-          log.error({ err, signal }, "shutdown failed");
-          exit(1);
+          finish(1, err);
           return;
         }
         Promise.resolve()
           .then(() => disconnect())
           .then(() => {
-            exit(0);
+            finish(0);
           })
           .catch((cleanupErr) => {
-            log.error({ err: cleanupErr, signal }, "shutdown failed");
-            exit(1);
+            finish(1, cleanupErr);
           });
       });
     } catch (err) {
-      log.error({ err, signal }, "shutdown failed");
-      exit(1);
+      finish(1, err);
     }
   };
 
@@ -76,9 +94,10 @@ export async function runServer({
   disconnect = disconnectDatabase,
   log = logger,
   exit = process.exit,
+  timeoutMs = env.SHUTDOWN_TIMEOUT_MS,
 } = {}) {
   try {
-    return await startServer({ connect, disconnect, createServerApp: createApp, log, exit });
+    return await startServer({ connect, disconnect, createServerApp: createApp, log, exit, timeoutMs });
   } catch (err) {
     log.error({ err }, "startup failed");
     try {

@@ -75,4 +75,5 @@ export const envSchema = z.object({
     .default("false"),
   RATE_LIMIT_AUTH_WINDOW_MS: strictInteger({ min: 1000, max: 3600000 }).default(900000),
   RATE_LIMIT_AUTH_MAX: strictInteger({ min: 1, max: 10000 }).default(20),
+  SHUTDOWN_TIMEOUT_MS: strictInteger({ min: 1, max: 120000 }).default(10000),
 });

@@ -19,6 +19,7 @@ vi.mock("../src/config/env.js", () => ({
   env: {
     NODE_ENV: "test",
     PORT: 4000,
+    SHUTDOWN_TIMEOUT_MS: 10000,
   },
 }));
 
@@ -85,13 +86,13 @@ describe("server shutdown lifecycle", () => {
     processOnSpy.mockRestore();
   });
 
-  async function startListeningServer({ exit = vi.fn() } = {}) {
+  async function startListeningServer({ exit = vi.fn(), timeoutMs } = {}) {
     app.listen.mockImplementation(() => {
       queueMicrotask(() => fakeServer.emit("listening"));
       return fakeServer;
     });
     const { startServer } = await import("../src/server.js");
-    await startServer({ exit });
+    await startServer({ exit, timeoutMs });
     return { exit };
   }
 
@@ -486,5 +487,343 @@ describe("server shutdown lifecycle", () => {
     });
     expect(hoisted.disconnectDatabase).not.toHaveBeenCalled();
     expect(exit).toHaveBeenCalledTimes(1);
+  });
+
+  it("exits with code 1 when server.close callback is pending past timeout", async () => {
+    vi.useFakeTimers();
+    try {
+      const exit = vi.fn();
+      await startListeningServer({ exit, timeoutMs: 50 });
+
+      const sigterm = registeredSignals.find(([event]) => event === "SIGTERM")[1];
+      sigterm();
+
+      expect(fakeServer.close).toHaveBeenCalledTimes(1);
+      expect(exit).not.toHaveBeenCalled();
+
+      await vi.advanceTimersByTimeAsync(50);
+
+      expect(hoisted.logger.error).toHaveBeenCalledWith(
+        { signal: "SIGTERM", timeoutMs: 50 },
+        "shutdown timed out",
+      );
+      expect(exit).toHaveBeenCalledTimes(1);
+      expect(exit).toHaveBeenCalledWith(1);
+      expect(hoisted.disconnectDatabase).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("exits with code 1 when database disconnect is pending past timeout", async () => {
+    vi.useFakeTimers();
+    try {
+      const exit = vi.fn();
+      hoisted.disconnectDatabase.mockImplementationOnce(() => new Promise(() => {}));
+      await startListeningServer({ exit, timeoutMs: 50 });
+
+      const sigterm = registeredSignals.find(([event]) => event === "SIGTERM")[1];
+      sigterm();
+      fakeServer.closeCallback();
+      await vi.advanceTimersByTimeAsync(0);
+
+      expect(hoisted.disconnectDatabase).toHaveBeenCalledTimes(1);
+      expect(exit).not.toHaveBeenCalled();
+
+      await vi.advanceTimersByTimeAsync(50);
+
+      expect(hoisted.logger.error).toHaveBeenCalledWith(
+        { signal: "SIGTERM", timeoutMs: 50 },
+        "shutdown timed out",
+      );
+      expect(exit).toHaveBeenCalledTimes(1);
+      expect(exit).toHaveBeenCalledWith(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("successful shutdown clears timeout and does not exit again after timeout window", async () => {
+    vi.useFakeTimers();
+    try {
+      const exit = vi.fn();
+      await startListeningServer({ exit, timeoutMs: 50 });
+
+      const sigterm = registeredSignals.find(([event]) => event === "SIGTERM")[1];
+      sigterm();
+      fakeServer.closeCallback();
+      await vi.advanceTimersByTimeAsync(0);
+
+      expect(exit).toHaveBeenCalledWith(0);
+      expect(exit).toHaveBeenCalledTimes(1);
+
+      await vi.advanceTimersByTimeAsync(100);
+
+      expect(exit).toHaveBeenCalledTimes(1);
+      expect(hoisted.logger.error).not.toHaveBeenCalledWith(
+        { signal: "SIGTERM", timeoutMs: 50 },
+        "shutdown timed out",
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("close callback error clears timeout and does not produce timeout exit", async () => {
+    vi.useFakeTimers();
+    try {
+      const exit = vi.fn();
+      const err = new Error("close failed");
+      await startListeningServer({ exit, timeoutMs: 50 });
+
+      const sigterm = registeredSignals.find(([event]) => event === "SIGTERM")[1];
+      sigterm();
+      fakeServer.closeCallback(err);
+
+      expect(exit).toHaveBeenCalledTimes(1);
+      expect(exit).toHaveBeenCalledWith(1);
+      expect(hoisted.disconnectDatabase).not.toHaveBeenCalled();
+
+      await vi.advanceTimersByTimeAsync(100);
+
+      expect(exit).toHaveBeenCalledTimes(1);
+      expect(hoisted.logger.error).toHaveBeenCalledWith({ err, signal: "SIGTERM" }, "shutdown failed");
+      expect(hoisted.logger.error).not.toHaveBeenCalledWith(
+        { signal: "SIGTERM", timeoutMs: 50 },
+        "shutdown timed out",
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("synchronous server.close throw clears timeout and does not produce timeout exit", async () => {
+    vi.useFakeTimers();
+    try {
+      const exit = vi.fn();
+      const err = new Error("close threw");
+      await startListeningServer({ exit, timeoutMs: 50 });
+
+      fakeServer.close.mockImplementation(() => {
+        throw err;
+      });
+
+      const sigterm = registeredSignals.find(([event]) => event === "SIGTERM")[1];
+      sigterm();
+
+      expect(exit).toHaveBeenCalledTimes(1);
+      expect(exit).toHaveBeenCalledWith(1);
+
+      await vi.advanceTimersByTimeAsync(100);
+
+      expect(exit).toHaveBeenCalledTimes(1);
+      expect(hoisted.logger.error).toHaveBeenCalledWith({ err, signal: "SIGTERM" }, "shutdown failed");
+      expect(hoisted.logger.error).not.toHaveBeenCalledWith(
+        { signal: "SIGTERM", timeoutMs: 50 },
+        "shutdown timed out",
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("synchronous database disconnect throw clears timeout and does not produce timeout exit", async () => {
+    vi.useFakeTimers();
+    try {
+      const exit = vi.fn();
+      const err = new Error("disconnect threw");
+      hoisted.disconnectDatabase.mockImplementationOnce(() => {
+        throw err;
+      });
+      await startListeningServer({ exit, timeoutMs: 50 });
+
+      const sigterm = registeredSignals.find(([event]) => event === "SIGTERM")[1];
+      sigterm();
+      fakeServer.closeCallback();
+      await vi.advanceTimersByTimeAsync(0);
+
+      expect(exit).toHaveBeenCalledWith(1);
+      expect(exit).toHaveBeenCalledTimes(1);
+
+      await vi.advanceTimersByTimeAsync(100);
+
+      expect(exit).toHaveBeenCalledTimes(1);
+      expect(hoisted.logger.error).toHaveBeenCalledWith({ err, signal: "SIGTERM" }, "shutdown failed");
+      expect(hoisted.logger.error).not.toHaveBeenCalledWith(
+        { signal: "SIGTERM", timeoutMs: 50 },
+        "shutdown timed out",
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("asynchronous database disconnect rejection clears timeout and does not produce timeout exit", async () => {
+    vi.useFakeTimers();
+    try {
+      const exit = vi.fn();
+      const err = new Error("disconnect failed");
+      hoisted.disconnectDatabase.mockRejectedValueOnce(err);
+      await startListeningServer({ exit, timeoutMs: 50 });
+
+      const sigterm = registeredSignals.find(([event]) => event === "SIGTERM")[1];
+      sigterm();
+      fakeServer.closeCallback();
+      await vi.advanceTimersByTimeAsync(0);
+
+      expect(exit).toHaveBeenCalledWith(1);
+      expect(exit).toHaveBeenCalledTimes(1);
+
+      await vi.advanceTimersByTimeAsync(100);
+
+      expect(exit).toHaveBeenCalledTimes(1);
+      expect(hoisted.logger.error).toHaveBeenCalledWith({ err, signal: "SIGTERM" }, "shutdown failed");
+      expect(hoisted.logger.error).not.toHaveBeenCalledWith(
+        { signal: "SIGTERM", timeoutMs: 50 },
+        "shutdown timed out",
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("late close callback after timeout does not cause another exit", async () => {
+    vi.useFakeTimers();
+    try {
+      const exit = vi.fn();
+      await startListeningServer({ exit, timeoutMs: 50 });
+
+      const sigterm = registeredSignals.find(([event]) => event === "SIGTERM")[1];
+      sigterm();
+
+      await vi.advanceTimersByTimeAsync(50);
+      expect(exit).toHaveBeenCalledTimes(1);
+      expect(exit).toHaveBeenCalledWith(1);
+
+      fakeServer.closeCallback();
+      await vi.advanceTimersByTimeAsync(0);
+
+      expect(exit).toHaveBeenCalledTimes(1);
+      expect(hoisted.disconnectDatabase).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("late disconnect resolution after timeout does not cause another exit", async () => {
+    vi.useFakeTimers();
+    try {
+      const exit = vi.fn();
+      let resolveDisconnect;
+      hoisted.disconnectDatabase.mockImplementationOnce(
+        () => new Promise((resolve) => { resolveDisconnect = resolve; }),
+      );
+      await startListeningServer({ exit, timeoutMs: 50 });
+
+      const sigterm = registeredSignals.find(([event]) => event === "SIGTERM")[1];
+      sigterm();
+      fakeServer.closeCallback();
+
+      await vi.advanceTimersByTimeAsync(0);
+      expect(hoisted.disconnectDatabase).toHaveBeenCalledTimes(1);
+
+      await vi.advanceTimersByTimeAsync(50);
+      expect(exit).toHaveBeenCalledTimes(1);
+      expect(exit).toHaveBeenCalledWith(1);
+
+      resolveDisconnect();
+      await vi.advanceTimersByTimeAsync(0);
+
+      expect(exit).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("late disconnect rejection after timeout does not cause another exit", async () => {
+    vi.useFakeTimers();
+    try {
+      const exit = vi.fn();
+      let rejectDisconnect;
+      hoisted.disconnectDatabase.mockImplementationOnce(
+        () => new Promise((_resolve, reject) => { rejectDisconnect = reject; }),
+      );
+      await startListeningServer({ exit, timeoutMs: 50 });
+
+      const sigterm = registeredSignals.find(([event]) => event === "SIGTERM")[1];
+      sigterm();
+      fakeServer.closeCallback();
+
+      await vi.waitFor(() => {
+        expect(hoisted.disconnectDatabase).toHaveBeenCalledTimes(1);
+      });
+
+      await vi.advanceTimersByTimeAsync(50);
+      expect(exit).toHaveBeenCalledTimes(1);
+      expect(exit).toHaveBeenCalledWith(1);
+
+      rejectDisconnect(new Error("late disconnect failure"));
+      await vi.advanceTimersByTimeAsync(0);
+
+      expect(exit).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("repeated signals do not create multiple timers or duplicate timeout exits", async () => {
+    vi.useFakeTimers();
+    try {
+      const exit = vi.fn();
+      await startListeningServer({ exit, timeoutMs: 50 });
+
+      const sigterm = registeredSignals.find(([event]) => event === "SIGTERM")[1];
+      const sigint = registeredSignals.find(([event]) => event === "SIGINT")[1];
+
+      sigterm();
+      sigint();
+      sigterm();
+
+      expect(fakeServer.close).toHaveBeenCalledTimes(1);
+
+      await vi.advanceTimersByTimeAsync(100);
+
+      expect(exit).toHaveBeenCalledTimes(1);
+      expect(exit).toHaveBeenCalledWith(1);
+      expect(hoisted.logger.error).toHaveBeenCalledWith(
+        { signal: "SIGTERM", timeoutMs: 50 },
+        "shutdown timed out",
+      );
+      expect(hoisted.logger.error).not.toHaveBeenCalledWith(
+        expect.objectContaining({ signal: "SIGINT" }),
+        "shutdown timed out",
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("honors custom injected timeout value", async () => {
+    vi.useFakeTimers();
+    try {
+      const exit = vi.fn();
+      await startListeningServer({ exit, timeoutMs: 25 });
+
+      const sigint = registeredSignals.find(([event]) => event === "SIGINT")[1];
+      sigint();
+
+      await vi.advanceTimersByTimeAsync(24);
+      expect(exit).not.toHaveBeenCalled();
+
+      await vi.advanceTimersByTimeAsync(1);
+      expect(exit).toHaveBeenCalledTimes(1);
+      expect(exit).toHaveBeenCalledWith(1);
+      expect(hoisted.logger.error).toHaveBeenCalledWith(
+        { signal: "SIGINT", timeoutMs: 25 },
+        "shutdown timed out",
+      );
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

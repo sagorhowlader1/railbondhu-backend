@@ -22,6 +22,7 @@ describe("environment schema", () => {
       expect(result.data.TRUST_PROXY).toBe("false");
       expect(result.data.RATE_LIMIT_AUTH_WINDOW_MS).toBe(900000);
       expect(result.data.RATE_LIMIT_AUTH_MAX).toBe(20);
+      expect(result.data.SHUTDOWN_TIMEOUT_MS).toBe(10000);
     }
   });
 
@@ -34,6 +35,7 @@ describe("environment schema", () => {
       TRUST_PROXY: "1",
       RATE_LIMIT_AUTH_WINDOW_MS: "60000",
       RATE_LIMIT_AUTH_MAX: "100",
+      SHUTDOWN_TIMEOUT_MS: "15000",
     });
 
     expect(result.success).toBe(true);
@@ -44,6 +46,7 @@ describe("environment schema", () => {
       expect(result.data.TRUST_PROXY).toBe("1");
       expect(result.data.RATE_LIMIT_AUTH_WINDOW_MS).toBe(60000);
       expect(result.data.RATE_LIMIT_AUTH_MAX).toBe(100);
+      expect(result.data.SHUTDOWN_TIMEOUT_MS).toBe(15000);
     }
   });
 
@@ -108,6 +111,11 @@ describe("environment schema", () => {
     ["RATE_LIMIT_AUTH_MAX", "0"],
     ["RATE_LIMIT_AUTH_MAX", "10001"],
     ["RATE_LIMIT_AUTH_MAX", "20req"],
+    ["SHUTDOWN_TIMEOUT_MS", "0"],
+    ["SHUTDOWN_TIMEOUT_MS", "-1"],
+    ["SHUTDOWN_TIMEOUT_MS", "120001"],
+    ["SHUTDOWN_TIMEOUT_MS", "1.5"],
+    ["SHUTDOWN_TIMEOUT_MS", "abc"],
   ])("rejects invalid %s value %s", (key, value) => {
     const result = envSchema.safeParse({ ...validEnv, [key]: value });
 

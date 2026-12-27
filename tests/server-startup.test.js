@@ -19,6 +19,7 @@ vi.mock("../src/config/env.js", () => ({
   env: {
     NODE_ENV: "test",
     PORT: 4000,
+    SHUTDOWN_TIMEOUT_MS: 10000,
   },
 }));
 

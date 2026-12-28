@@ -12,6 +12,7 @@ const require = createRequire(import.meta.url);
 const { PrismaClient } = require("../../src/generated/prisma/client.js");
 
 const REQUIRED_TABLES = ["User", "Session", "Account", "Verification"];
+const REQUIRED_MODELS = ["Account", "Session", "Station", "Train", "TrainSchedule", "TrainStop", "User", "Verification"];
 
 afterAll(async () => {
   await prisma.$disconnect();
@@ -23,7 +24,7 @@ describe("local database integration (railbondhu)", () => {
     const client = new PrismaClient({ adapter });
 
     expect(client._engineConfig.adapter.constructor.name).toBe("PrismaPgAdapterFactory");
-    expect(Object.keys(client._runtimeDataModel.models).sort()).toEqual([...REQUIRED_TABLES].sort());
+    expect(Object.keys(client._runtimeDataModel.models).sort()).toEqual([...REQUIRED_MODELS].sort());
     expect(typeof client.$disconnect).toBe("function");
     expect(prisma._engineConfig.adapter.constructor.name).toBe("PrismaPgAdapterFactory");
   });

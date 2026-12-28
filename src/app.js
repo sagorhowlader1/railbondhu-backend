@@ -4,6 +4,7 @@ import { env } from "./config/env.js";
 import { logger } from "./lib/logger.js";
 import { httpLogger } from "./lib/http-logger.js";
 import { authRoutes } from "./modules/auth/routes.js";
+import { trainRoutes } from "./modules/trains/routes.js";
 import { healthHandler } from "./modules/health/controller.js";
 import { errorHandler, notFoundHandler } from "./middleware/error-handler.js";
 import { requestContext } from "./middleware/request-context.js";
@@ -22,6 +23,7 @@ export function createApp() {
 
   app.get("/health", healthHandler);
   authRoutes(app);
+  trainRoutes(app);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

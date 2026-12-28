@@ -7,6 +7,16 @@ generator client {
   output   = "../src/generated/prisma"
 }
 
+enum Weekday {
+  MONDAY
+  TUESDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+  SATURDAY
+  SUNDAY
+}
+
 model User {
   id            String    @id @default(cuid())
   name          String
@@ -61,4 +71,60 @@ model Verification {
   updatedAt  DateTime @updatedAt
 
   @@index([identifier])
+}
+
+model Station {
+  id        String      @id @default(cuid())
+  code      String      @unique
+  name      String
+  city      String
+  isActive  Boolean     @default(true)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  stops     TrainStop[]
+}
+
+model Train {
+  id          String          @id @default(cuid())
+  trainNumber String          @unique
+  name        String
+  trainType   String
+  isActive    Boolean         @default(true)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  schedules   TrainSchedule[]
+}
+
+model TrainSchedule {
+  id          String    @id @default(cuid())
+  trainId     String
+  runningDays Weekday[]
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  train Train       @relation(fields: [trainId], references: [id], onDelete: Cascade)
+  stops TrainStop[]
+
+  @@index([trainId, isActive])
+}
+
+model TrainStop {
+  id                 String    @id @default(cuid())
+  scheduleId         String
+  stationId          String
+  stopOrder          Int
+  arrivalTime        DateTime? @db.Time(0)
+  departureTime      DateTime? @db.Time(0)
+  arrivalDayOffset   Int       @default(0)
+  departureDayOffset Int       @default(0)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  schedule TrainSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  station  Station       @relation(fields: [stationId], references: [id], onDelete: Restrict)
+
+  @@unique([scheduleId, stopOrder])
+  @@unique([scheduleId, stationId])
+  @@index([stationId, scheduleId])
 }

@@ -166,6 +166,48 @@ exports.Prisma.VerificationScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.StationScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  city: 'city',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.TrainScalarFieldEnum = {
+  id: 'id',
+  trainNumber: 'trainNumber',
+  name: 'name',
+  trainType: 'trainType',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.TrainScheduleScalarFieldEnum = {
+  id: 'id',
+  trainId: 'trainId',
+  runningDays: 'runningDays',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.TrainStopScalarFieldEnum = {
+  id: 'id',
+  scheduleId: 'scheduleId',
+  stationId: 'stationId',
+  stopOrder: 'stopOrder',
+  arrivalTime: 'arrivalTime',
+  departureTime: 'departureTime',
+  arrivalDayOffset: 'arrivalDayOffset',
+  departureDayOffset: 'departureDayOffset',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -180,13 +222,25 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
-
+exports.Weekday = exports.$Enums.Weekday = {
+  MONDAY: 'MONDAY',
+  TUESDAY: 'TUESDAY',
+  WEDNESDAY: 'WEDNESDAY',
+  THURSDAY: 'THURSDAY',
+  FRIDAY: 'FRIDAY',
+  SATURDAY: 'SATURDAY',
+  SUNDAY: 'SUNDAY'
+};
 
 exports.Prisma.ModelName = {
   User: 'User',
   Session: 'Session',
   Account: 'Account',
-  Verification: 'Verification'
+  Verification: 'Verification',
+  Station: 'Station',
+  Train: 'Train',
+  TrainSchedule: 'TrainSchedule',
+  TrainStop: 'TrainStop'
 };
 
 /**

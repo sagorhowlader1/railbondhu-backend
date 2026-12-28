@@ -15,24 +15,66 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
 
 /**
  * Model User
- *
+ * 
  */
 export type User = $Result.DefaultSelection<Prisma.$UserPayload>
 /**
  * Model Session
- *
+ * 
  */
 export type Session = $Result.DefaultSelection<Prisma.$SessionPayload>
 /**
  * Model Account
- *
+ * 
  */
 export type Account = $Result.DefaultSelection<Prisma.$AccountPayload>
 /**
  * Model Verification
- *
+ * 
  */
 export type Verification = $Result.DefaultSelection<Prisma.$VerificationPayload>
+/**
+ * Model Station
+ * 
+ */
+export type Station = $Result.DefaultSelection<Prisma.$StationPayload>
+/**
+ * Model Train
+ * 
+ */
+export type Train = $Result.DefaultSelection<Prisma.$TrainPayload>
+/**
+ * Model TrainSchedule
+ * 
+ */
+export type TrainSchedule = $Result.DefaultSelection<Prisma.$TrainSchedulePayload>
+/**
+ * Model TrainStop
+ * 
+ */
+export type TrainStop = $Result.DefaultSelection<Prisma.$TrainStopPayload>
+
+/**
+ * Enums
+ */
+export namespace $Enums {
+  export const Weekday: {
+  MONDAY: 'MONDAY',
+  TUESDAY: 'TUESDAY',
+  WEDNESDAY: 'WEDNESDAY',
+  THURSDAY: 'THURSDAY',
+  FRIDAY: 'FRIDAY',
+  SATURDAY: 'SATURDAY',
+  SUNDAY: 'SUNDAY'
+};
+
+export type Weekday = (typeof Weekday)[keyof typeof Weekday]
+
+}
+
+export type Weekday = $Enums.Weekday
+
+export const Weekday: typeof $Enums.Weekday
 
 /**
  * ##  Prisma Client ʲˢ
@@ -144,7 +186,7 @@ export class PrismaClient<
    *   prisma.user.create({ data: { name: 'Alice' } }),
    * ])
    * ```
-   *
+   * 
    * Read more in our [docs](https://www.prisma.io/docs/orm/prisma-client/queries/transactions).
    */
   $transaction<P extends Prisma.PrismaPromise<any>[]>(arg: [...P], options?: { maxWait?: number, timeout?: number, isolationLevel?: Prisma.TransactionIsolationLevel }): $Utils.JsPromise<runtime.Types.Utils.UnwrapTuple<P>>
@@ -194,6 +236,46 @@ export class PrismaClient<
     * ```
     */
   get verification(): Prisma.VerificationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.station`: Exposes CRUD operations for the **Station** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Stations
+    * const stations = await prisma.station.findMany()
+    * ```
+    */
+  get station(): Prisma.StationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.train`: Exposes CRUD operations for the **Train** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Trains
+    * const trains = await prisma.train.findMany()
+    * ```
+    */
+  get train(): Prisma.TrainDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.trainSchedule`: Exposes CRUD operations for the **TrainSchedule** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TrainSchedules
+    * const trainSchedules = await prisma.trainSchedule.findMany()
+    * ```
+    */
+  get trainSchedule(): Prisma.TrainScheduleDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.trainStop`: Exposes CRUD operations for the **TrainStop** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TrainStops
+    * const trainStops = await prisma.trainStop.findMany()
+    * ```
+    */
+  get trainStop(): Prisma.TrainStopDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -644,7 +726,11 @@ export namespace Prisma {
     User: 'User',
     Session: 'Session',
     Account: 'Account',
-    Verification: 'Verification'
+    Verification: 'Verification',
+    Station: 'Station',
+    Train: 'Train',
+    TrainSchedule: 'TrainSchedule',
+    TrainStop: 'TrainStop'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -660,7 +746,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "account" | "verification"
+      modelProps: "user" | "session" | "account" | "verification" | "station" | "train" | "trainSchedule" | "trainStop"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -960,6 +1046,302 @@ export namespace Prisma {
           }
         }
       }
+      Station: {
+        payload: Prisma.$StationPayload<ExtArgs>
+        fields: Prisma.StationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.StationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.StationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StationPayload>
+          }
+          findFirst: {
+            args: Prisma.StationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.StationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StationPayload>
+          }
+          findMany: {
+            args: Prisma.StationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StationPayload>[]
+          }
+          create: {
+            args: Prisma.StationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StationPayload>
+          }
+          createMany: {
+            args: Prisma.StationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.StationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StationPayload>[]
+          }
+          delete: {
+            args: Prisma.StationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StationPayload>
+          }
+          update: {
+            args: Prisma.StationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StationPayload>
+          }
+          deleteMany: {
+            args: Prisma.StationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.StationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.StationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StationPayload>[]
+          }
+          upsert: {
+            args: Prisma.StationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StationPayload>
+          }
+          aggregate: {
+            args: Prisma.StationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateStation>
+          }
+          groupBy: {
+            args: Prisma.StationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<StationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.StationCountArgs<ExtArgs>
+            result: $Utils.Optional<StationCountAggregateOutputType> | number
+          }
+        }
+      }
+      Train: {
+        payload: Prisma.$TrainPayload<ExtArgs>
+        fields: Prisma.TrainFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TrainFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TrainFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainPayload>
+          }
+          findFirst: {
+            args: Prisma.TrainFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TrainFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainPayload>
+          }
+          findMany: {
+            args: Prisma.TrainFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainPayload>[]
+          }
+          create: {
+            args: Prisma.TrainCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainPayload>
+          }
+          createMany: {
+            args: Prisma.TrainCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TrainCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainPayload>[]
+          }
+          delete: {
+            args: Prisma.TrainDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainPayload>
+          }
+          update: {
+            args: Prisma.TrainUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainPayload>
+          }
+          deleteMany: {
+            args: Prisma.TrainDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TrainUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TrainUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainPayload>[]
+          }
+          upsert: {
+            args: Prisma.TrainUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainPayload>
+          }
+          aggregate: {
+            args: Prisma.TrainAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTrain>
+          }
+          groupBy: {
+            args: Prisma.TrainGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TrainGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TrainCountArgs<ExtArgs>
+            result: $Utils.Optional<TrainCountAggregateOutputType> | number
+          }
+        }
+      }
+      TrainSchedule: {
+        payload: Prisma.$TrainSchedulePayload<ExtArgs>
+        fields: Prisma.TrainScheduleFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TrainScheduleFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainSchedulePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TrainScheduleFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainSchedulePayload>
+          }
+          findFirst: {
+            args: Prisma.TrainScheduleFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainSchedulePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TrainScheduleFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainSchedulePayload>
+          }
+          findMany: {
+            args: Prisma.TrainScheduleFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainSchedulePayload>[]
+          }
+          create: {
+            args: Prisma.TrainScheduleCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainSchedulePayload>
+          }
+          createMany: {
+            args: Prisma.TrainScheduleCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TrainScheduleCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainSchedulePayload>[]
+          }
+          delete: {
+            args: Prisma.TrainScheduleDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainSchedulePayload>
+          }
+          update: {
+            args: Prisma.TrainScheduleUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainSchedulePayload>
+          }
+          deleteMany: {
+            args: Prisma.TrainScheduleDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TrainScheduleUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TrainScheduleUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainSchedulePayload>[]
+          }
+          upsert: {
+            args: Prisma.TrainScheduleUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainSchedulePayload>
+          }
+          aggregate: {
+            args: Prisma.TrainScheduleAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTrainSchedule>
+          }
+          groupBy: {
+            args: Prisma.TrainScheduleGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TrainScheduleGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TrainScheduleCountArgs<ExtArgs>
+            result: $Utils.Optional<TrainScheduleCountAggregateOutputType> | number
+          }
+        }
+      }
+      TrainStop: {
+        payload: Prisma.$TrainStopPayload<ExtArgs>
+        fields: Prisma.TrainStopFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TrainStopFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainStopPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TrainStopFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainStopPayload>
+          }
+          findFirst: {
+            args: Prisma.TrainStopFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainStopPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TrainStopFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainStopPayload>
+          }
+          findMany: {
+            args: Prisma.TrainStopFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainStopPayload>[]
+          }
+          create: {
+            args: Prisma.TrainStopCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainStopPayload>
+          }
+          createMany: {
+            args: Prisma.TrainStopCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TrainStopCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainStopPayload>[]
+          }
+          delete: {
+            args: Prisma.TrainStopDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainStopPayload>
+          }
+          update: {
+            args: Prisma.TrainStopUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainStopPayload>
+          }
+          deleteMany: {
+            args: Prisma.TrainStopDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TrainStopUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TrainStopUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainStopPayload>[]
+          }
+          upsert: {
+            args: Prisma.TrainStopUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TrainStopPayload>
+          }
+          aggregate: {
+            args: Prisma.TrainStopAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTrainStop>
+          }
+          groupBy: {
+            args: Prisma.TrainStopGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TrainStopGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TrainStopCountArgs<ExtArgs>
+            result: $Utils.Optional<TrainStopCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -997,7 +1379,7 @@ export namespace Prisma {
      * ```
      * // Shorthand for `emit: 'stdout'`
      * log: ['query', 'info', 'warn', 'error']
-     *
+     * 
      * // Emit as events only
      * log: [
      *   { emit: 'event', level: 'query' },
@@ -1005,14 +1387,14 @@ export namespace Prisma {
      *   { emit: 'event', level: 'warn' }
      *   { emit: 'event', level: 'error' }
      * ]
-     *
+     * 
      * / Emit as events and log to stdout
      * og: [
      *  { emit: 'stdout', level: 'query' },
      *  { emit: 'stdout', level: 'info' },
      *  { emit: 'stdout', level: 'warn' }
      *  { emit: 'stdout', level: 'error' }
-     *
+     * 
      * ```
      * Read more in our [docs](https://pris.ly/d/logging).
      */
@@ -1029,16 +1411,16 @@ export namespace Prisma {
     }
     /**
      * A driver adapter that PrismaClient uses to connect to your database, such as the ones provided by `@prisma/adapter-pg`, `@prisma/adapter-libsql`, `@prisma/adapter-planetscale`, etc.
-     *
+     * 
      * A driver adapter is **required** unless you connect to your database through Prisma Accelerate (in which case use `accelerateUrl` instead).
-     *
+     * 
      * Learn more: https://pris.ly/d/driver-adapters
-     *
+     * 
      * @example
      * ```ts
      * import { PrismaPg } from '@prisma/adapter-pg'
      * import { PrismaClient } from './generated/prisma/client'
-     *
+     * 
      * const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
      * const prisma = new PrismaClient({ adapter })
      * ```
@@ -1046,13 +1428,13 @@ export namespace Prisma {
     adapter?: runtime.SqlDriverAdapterFactory
     /**
      * The Prisma Accelerate connection URL. Use this option to connect to your database through Prisma Accelerate instead of using a driver adapter to connect directly.
-     *
+     * 
      * Learn more: https://pris.ly/d/accelerate
      */
     accelerateUrl?: string
     /**
      * Global configuration for omitting model fields by default.
-     *
+     * 
      * @example
      * ```
      * const prisma = new PrismaClient({
@@ -1068,7 +1450,7 @@ export namespace Prisma {
     /**
      * SQL commenter plugins that add metadata to SQL queries as comments.
      * Comments follow the sqlcommenter format: https://google.github.io/sqlcommenter/
-     *
+     * 
      * @example
      * ```
      * const prisma = new PrismaClient({
@@ -1087,6 +1469,10 @@ export namespace Prisma {
     session?: SessionOmit
     account?: AccountOmit
     verification?: VerificationOmit
+    station?: StationOmit
+    train?: TrainOmit
+    trainSchedule?: TrainScheduleOmit
+    trainStop?: TrainStopOmit
   }
 
   /* Types for Logging */
@@ -1203,6 +1589,99 @@ export namespace Prisma {
 
 
   /**
+   * Count Type StationCountOutputType
+   */
+
+  export type StationCountOutputType = {
+    stops: number
+  }
+
+  export type StationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    stops?: boolean | StationCountOutputTypeCountStopsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * StationCountOutputType without action
+   */
+  export type StationCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StationCountOutputType
+     */
+    select?: StationCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * StationCountOutputType without action
+   */
+  export type StationCountOutputTypeCountStopsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TrainStopWhereInput
+  }
+
+
+  /**
+   * Count Type TrainCountOutputType
+   */
+
+  export type TrainCountOutputType = {
+    schedules: number
+  }
+
+  export type TrainCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    schedules?: boolean | TrainCountOutputTypeCountSchedulesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * TrainCountOutputType without action
+   */
+  export type TrainCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainCountOutputType
+     */
+    select?: TrainCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * TrainCountOutputType without action
+   */
+  export type TrainCountOutputTypeCountSchedulesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TrainScheduleWhereInput
+  }
+
+
+  /**
+   * Count Type TrainScheduleCountOutputType
+   */
+
+  export type TrainScheduleCountOutputType = {
+    stops: number
+  }
+
+  export type TrainScheduleCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    stops?: boolean | TrainScheduleCountOutputTypeCountStopsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * TrainScheduleCountOutputType without action
+   */
+  export type TrainScheduleCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainScheduleCountOutputType
+     */
+    select?: TrainScheduleCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * TrainScheduleCountOutputType without action
+   */
+  export type TrainScheduleCountOutputTypeCountStopsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TrainStopWhereInput
+  }
+
+
+  /**
    * Models
    */
 
@@ -1286,43 +1765,43 @@ export namespace Prisma {
     where?: UserWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Users to fetch.
      */
     orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: UserWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Users from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Users.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned Users
     **/
     _count?: true | UserCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: UserMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: UserMaxAggregateInputType
@@ -1523,13 +2002,13 @@ export namespace Prisma {
      * @example
      * // Get all Users
      * const users = await prisma.user.findMany()
-     *
+     * 
      * // Get first 10 Users
      * const users = await prisma.user.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const userWithIdOnly = await prisma.user.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends UserFindManyArgs>(args?: SelectSubset<T, UserFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -1543,7 +2022,7 @@ export namespace Prisma {
      *     // ... data to create a User
      *   }
      * })
-     *
+     * 
      */
     create<T extends UserCreateArgs>(args: SelectSubset<T, UserCreateArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -1557,7 +2036,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends UserCreateManyArgs>(args?: SelectSubset<T, UserCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -1571,7 +2050,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many Users and only return the `id`
      * const userWithIdOnly = await prisma.user.createManyAndReturn({
      *   select: { id: true },
@@ -1581,7 +2060,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends UserCreateManyAndReturnArgs>(args?: SelectSubset<T, UserCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -1595,7 +2074,7 @@ export namespace Prisma {
      *     // ... filter to delete one User
      *   }
      * })
-     *
+     * 
      */
     delete<T extends UserDeleteArgs>(args: SelectSubset<T, UserDeleteArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -1612,7 +2091,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends UserUpdateArgs>(args: SelectSubset<T, UserUpdateArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -1626,7 +2105,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends UserDeleteManyArgs>(args?: SelectSubset<T, UserDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -1645,7 +2124,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends UserUpdateManyArgs>(args: SelectSubset<T, UserUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -1662,7 +2141,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more Users and only return the `id`
      * const userWithIdOnly = await prisma.user.updateManyAndReturn({
      *   select: { id: true },
@@ -1675,7 +2154,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends UserUpdateManyAndReturnArgs>(args: SelectSubset<T, UserUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -1764,7 +2243,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends UserGroupByArgs,
@@ -1877,7 +2356,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -1946,31 +2425,31 @@ export namespace Prisma {
     where?: UserWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Users to fetch.
      */
     orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for Users.
      */
     cursor?: UserWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Users from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Users.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of Users.
      */
     distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
@@ -1998,31 +2477,31 @@ export namespace Prisma {
     where?: UserWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Users to fetch.
      */
     orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for Users.
      */
     cursor?: UserWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Users from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Users.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of Users.
      */
     distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
@@ -2050,31 +2529,31 @@ export namespace Prisma {
     where?: UserWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Users to fetch.
      */
     orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing Users.
      */
     cursor?: UserWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Users from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Users.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of Users.
      */
     distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
@@ -2421,43 +2900,43 @@ export namespace Prisma {
     where?: SessionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Sessions to fetch.
      */
     orderBy?: SessionOrderByWithRelationInput | SessionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: SessionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Sessions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Sessions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned Sessions
     **/
     _count?: true | SessionCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: SessionMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: SessionMaxAggregateInputType
@@ -2665,13 +3144,13 @@ export namespace Prisma {
      * @example
      * // Get all Sessions
      * const sessions = await prisma.session.findMany()
-     *
+     * 
      * // Get first 10 Sessions
      * const sessions = await prisma.session.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const sessionWithIdOnly = await prisma.session.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends SessionFindManyArgs>(args?: SelectSubset<T, SessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -2685,7 +3164,7 @@ export namespace Prisma {
      *     // ... data to create a Session
      *   }
      * })
-     *
+     * 
      */
     create<T extends SessionCreateArgs>(args: SelectSubset<T, SessionCreateArgs<ExtArgs>>): Prisma__SessionClient<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -2699,7 +3178,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends SessionCreateManyArgs>(args?: SelectSubset<T, SessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -2713,7 +3192,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many Sessions and only return the `id`
      * const sessionWithIdOnly = await prisma.session.createManyAndReturn({
      *   select: { id: true },
@@ -2723,7 +3202,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends SessionCreateManyAndReturnArgs>(args?: SelectSubset<T, SessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -2737,7 +3216,7 @@ export namespace Prisma {
      *     // ... filter to delete one Session
      *   }
      * })
-     *
+     * 
      */
     delete<T extends SessionDeleteArgs>(args: SelectSubset<T, SessionDeleteArgs<ExtArgs>>): Prisma__SessionClient<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -2754,7 +3233,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends SessionUpdateArgs>(args: SelectSubset<T, SessionUpdateArgs<ExtArgs>>): Prisma__SessionClient<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -2768,7 +3247,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends SessionDeleteManyArgs>(args?: SelectSubset<T, SessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -2787,7 +3266,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends SessionUpdateManyArgs>(args: SelectSubset<T, SessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -2804,7 +3283,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more Sessions and only return the `id`
      * const sessionWithIdOnly = await prisma.session.updateManyAndReturn({
      *   select: { id: true },
@@ -2817,7 +3296,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends SessionUpdateManyAndReturnArgs>(args: SelectSubset<T, SessionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -2906,7 +3385,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends SessionGroupByArgs,
@@ -3019,7 +3498,7 @@ export namespace Prisma {
     readonly userAgent: FieldRef<"Session", 'String'>
     readonly userId: FieldRef<"Session", 'String'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -3088,31 +3567,31 @@ export namespace Prisma {
     where?: SessionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Sessions to fetch.
      */
     orderBy?: SessionOrderByWithRelationInput | SessionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for Sessions.
      */
     cursor?: SessionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Sessions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Sessions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of Sessions.
      */
     distinct?: SessionScalarFieldEnum | SessionScalarFieldEnum[]
@@ -3140,31 +3619,31 @@ export namespace Prisma {
     where?: SessionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Sessions to fetch.
      */
     orderBy?: SessionOrderByWithRelationInput | SessionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for Sessions.
      */
     cursor?: SessionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Sessions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Sessions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of Sessions.
      */
     distinct?: SessionScalarFieldEnum | SessionScalarFieldEnum[]
@@ -3192,31 +3671,31 @@ export namespace Prisma {
     where?: SessionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Sessions to fetch.
      */
     orderBy?: SessionOrderByWithRelationInput | SessionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing Sessions.
      */
     cursor?: SessionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Sessions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Sessions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of Sessions.
      */
     distinct?: SessionScalarFieldEnum | SessionScalarFieldEnum[]
@@ -3553,43 +4032,43 @@ export namespace Prisma {
     where?: AccountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Accounts to fetch.
      */
     orderBy?: AccountOrderByWithRelationInput | AccountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: AccountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Accounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Accounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned Accounts
     **/
     _count?: true | AccountCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: AccountMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: AccountMaxAggregateInputType
@@ -3827,13 +4306,13 @@ export namespace Prisma {
      * @example
      * // Get all Accounts
      * const accounts = await prisma.account.findMany()
-     *
+     * 
      * // Get first 10 Accounts
      * const accounts = await prisma.account.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const accountWithIdOnly = await prisma.account.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends AccountFindManyArgs>(args?: SelectSubset<T, AccountFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -3847,7 +4326,7 @@ export namespace Prisma {
      *     // ... data to create a Account
      *   }
      * })
-     *
+     * 
      */
     create<T extends AccountCreateArgs>(args: SelectSubset<T, AccountCreateArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -3861,7 +4340,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends AccountCreateManyArgs>(args?: SelectSubset<T, AccountCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -3875,7 +4354,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many Accounts and only return the `id`
      * const accountWithIdOnly = await prisma.account.createManyAndReturn({
      *   select: { id: true },
@@ -3885,7 +4364,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends AccountCreateManyAndReturnArgs>(args?: SelectSubset<T, AccountCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -3899,7 +4378,7 @@ export namespace Prisma {
      *     // ... filter to delete one Account
      *   }
      * })
-     *
+     * 
      */
     delete<T extends AccountDeleteArgs>(args: SelectSubset<T, AccountDeleteArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -3916,7 +4395,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends AccountUpdateArgs>(args: SelectSubset<T, AccountUpdateArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -3930,7 +4409,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends AccountDeleteManyArgs>(args?: SelectSubset<T, AccountDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -3949,7 +4428,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends AccountUpdateManyArgs>(args: SelectSubset<T, AccountUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -3966,7 +4445,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more Accounts and only return the `id`
      * const accountWithIdOnly = await prisma.account.updateManyAndReturn({
      *   select: { id: true },
@@ -3979,7 +4458,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends AccountUpdateManyAndReturnArgs>(args: SelectSubset<T, AccountUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -4068,7 +4547,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends AccountGroupByArgs,
@@ -4186,7 +4665,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"Account", 'DateTime'>
     readonly updatedAt: FieldRef<"Account", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -4255,31 +4734,31 @@ export namespace Prisma {
     where?: AccountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Accounts to fetch.
      */
     orderBy?: AccountOrderByWithRelationInput | AccountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for Accounts.
      */
     cursor?: AccountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Accounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Accounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of Accounts.
      */
     distinct?: AccountScalarFieldEnum | AccountScalarFieldEnum[]
@@ -4307,31 +4786,31 @@ export namespace Prisma {
     where?: AccountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Accounts to fetch.
      */
     orderBy?: AccountOrderByWithRelationInput | AccountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for Accounts.
      */
     cursor?: AccountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Accounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Accounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of Accounts.
      */
     distinct?: AccountScalarFieldEnum | AccountScalarFieldEnum[]
@@ -4359,31 +4838,31 @@ export namespace Prisma {
     where?: AccountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Accounts to fetch.
      */
     orderBy?: AccountOrderByWithRelationInput | AccountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing Accounts.
      */
     cursor?: AccountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Accounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Accounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of Accounts.
      */
     distinct?: AccountScalarFieldEnum | AccountScalarFieldEnum[]
@@ -4678,43 +5157,43 @@ export namespace Prisma {
     where?: VerificationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Verifications to fetch.
      */
     orderBy?: VerificationOrderByWithRelationInput | VerificationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the start position
      */
     cursor?: VerificationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Verifications from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Verifications.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Count returned Verifications
     **/
     _count?: true | VerificationCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: VerificationMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
+     * 
      * Select which fields to find the maximum value
     **/
     _max?: VerificationMaxAggregateInputType
@@ -4896,13 +5375,13 @@ export namespace Prisma {
      * @example
      * // Get all Verifications
      * const verifications = await prisma.verification.findMany()
-     *
+     * 
      * // Get first 10 Verifications
      * const verifications = await prisma.verification.findMany({ take: 10 })
-     *
+     * 
      * // Only select the `id`
      * const verificationWithIdOnly = await prisma.verification.findMany({ select: { id: true } })
-     *
+     * 
      */
     findMany<T extends VerificationFindManyArgs>(args?: SelectSubset<T, VerificationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -4916,7 +5395,7 @@ export namespace Prisma {
      *     // ... data to create a Verification
      *   }
      * })
-     *
+     * 
      */
     create<T extends VerificationCreateArgs>(args: SelectSubset<T, VerificationCreateArgs<ExtArgs>>): Prisma__VerificationClient<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -4930,7 +5409,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     *     
      */
     createMany<T extends VerificationCreateManyArgs>(args?: SelectSubset<T, VerificationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -4944,7 +5423,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Create many Verifications and only return the `id`
      * const verificationWithIdOnly = await prisma.verification.createManyAndReturn({
      *   select: { id: true },
@@ -4954,7 +5433,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     createManyAndReturn<T extends VerificationCreateManyAndReturnArgs>(args?: SelectSubset<T, VerificationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -4968,7 +5447,7 @@ export namespace Prisma {
      *     // ... filter to delete one Verification
      *   }
      * })
-     *
+     * 
      */
     delete<T extends VerificationDeleteArgs>(args: SelectSubset<T, VerificationDeleteArgs<ExtArgs>>): Prisma__VerificationClient<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -4985,7 +5464,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     update<T extends VerificationUpdateArgs>(args: SelectSubset<T, VerificationUpdateArgs<ExtArgs>>): Prisma__VerificationClient<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -4999,7 +5478,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     *
+     * 
      */
     deleteMany<T extends VerificationDeleteManyArgs>(args?: SelectSubset<T, VerificationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -5018,7 +5497,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     *
+     * 
      */
     updateMany<T extends VerificationUpdateManyArgs>(args: SelectSubset<T, VerificationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -5035,7 +5514,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *
+     * 
      * // Update zero or more Verifications and only return the `id`
      * const verificationWithIdOnly = await prisma.verification.updateManyAndReturn({
      *   select: { id: true },
@@ -5048,7 +5527,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     *
+     * 
      */
     updateManyAndReturn<T extends VerificationUpdateManyAndReturnArgs>(args: SelectSubset<T, VerificationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -5137,7 +5616,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     *
+     * 
     **/
     groupBy<
       T extends VerificationGroupByArgs,
@@ -5247,7 +5726,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"Verification", 'DateTime'>
     readonly updatedAt: FieldRef<"Verification", 'DateTime'>
   }
-
+    
 
   // Custom InputTypes
   /**
@@ -5304,31 +5783,31 @@ export namespace Prisma {
     where?: VerificationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Verifications to fetch.
      */
     orderBy?: VerificationOrderByWithRelationInput | VerificationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for Verifications.
      */
     cursor?: VerificationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Verifications from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Verifications.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of Verifications.
      */
     distinct?: VerificationScalarFieldEnum | VerificationScalarFieldEnum[]
@@ -5352,31 +5831,31 @@ export namespace Prisma {
     where?: VerificationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Verifications to fetch.
      */
     orderBy?: VerificationOrderByWithRelationInput | VerificationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for searching for Verifications.
      */
     cursor?: VerificationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Verifications from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Verifications.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of Verifications.
      */
     distinct?: VerificationScalarFieldEnum | VerificationScalarFieldEnum[]
@@ -5400,31 +5879,31 @@ export namespace Prisma {
     where?: VerificationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
+     * 
      * Determine the order of Verifications to fetch.
      */
     orderBy?: VerificationOrderByWithRelationInput | VerificationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
+     * 
      * Sets the position for listing Verifications.
      */
     cursor?: VerificationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Take `±n` Verifications from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
+     * 
      * Skip the first `n` Verifications.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
+     * 
      * Filter by unique combinations of Verifications.
      */
     distinct?: VerificationScalarFieldEnum | VerificationScalarFieldEnum[]
@@ -5618,6 +6097,4488 @@ export namespace Prisma {
 
 
   /**
+   * Model Station
+   */
+
+  export type AggregateStation = {
+    _count: StationCountAggregateOutputType | null
+    _min: StationMinAggregateOutputType | null
+    _max: StationMaxAggregateOutputType | null
+  }
+
+  export type StationMinAggregateOutputType = {
+    id: string | null
+    code: string | null
+    name: string | null
+    city: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type StationMaxAggregateOutputType = {
+    id: string | null
+    code: string | null
+    name: string | null
+    city: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type StationCountAggregateOutputType = {
+    id: number
+    code: number
+    name: number
+    city: number
+    isActive: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type StationMinAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    city?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type StationMaxAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    city?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type StationCountAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    city?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type StationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Station to aggregate.
+     */
+    where?: StationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Stations to fetch.
+     */
+    orderBy?: StationOrderByWithRelationInput | StationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: StationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Stations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Stations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Stations
+    **/
+    _count?: true | StationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: StationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: StationMaxAggregateInputType
+  }
+
+  export type GetStationAggregateType<T extends StationAggregateArgs> = {
+        [P in keyof T & keyof AggregateStation]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateStation[P]>
+      : GetScalarType<T[P], AggregateStation[P]>
+  }
+
+
+
+
+  export type StationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StationWhereInput
+    orderBy?: StationOrderByWithAggregationInput | StationOrderByWithAggregationInput[]
+    by: StationScalarFieldEnum[] | StationScalarFieldEnum
+    having?: StationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: StationCountAggregateInputType | true
+    _min?: StationMinAggregateInputType
+    _max?: StationMaxAggregateInputType
+  }
+
+  export type StationGroupByOutputType = {
+    id: string
+    code: string
+    name: string
+    city: string
+    isActive: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: StationCountAggregateOutputType | null
+    _min: StationMinAggregateOutputType | null
+    _max: StationMaxAggregateOutputType | null
+  }
+
+  type GetStationGroupByPayload<T extends StationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<StationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof StationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], StationGroupByOutputType[P]>
+            : GetScalarType<T[P], StationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type StationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    city?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    stops?: boolean | Station$stopsArgs<ExtArgs>
+    _count?: boolean | StationCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["station"]>
+
+  export type StationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    city?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["station"]>
+
+  export type StationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    city?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["station"]>
+
+  export type StationSelectScalar = {
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    city?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type StationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "name" | "city" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["station"]>
+  export type StationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    stops?: boolean | Station$stopsArgs<ExtArgs>
+    _count?: boolean | StationCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type StationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type StationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $StationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Station"
+    objects: {
+      stops: Prisma.$TrainStopPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      code: string
+      name: string
+      city: string
+      isActive: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["station"]>
+    composites: {}
+  }
+
+  type StationGetPayload<S extends boolean | null | undefined | StationDefaultArgs> = $Result.GetResult<Prisma.$StationPayload, S>
+
+  type StationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<StationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: StationCountAggregateInputType | true
+    }
+
+  export interface StationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Station'], meta: { name: 'Station' } }
+    /**
+     * Find zero or one Station that matches the filter.
+     * @param {StationFindUniqueArgs} args - Arguments to find a Station
+     * @example
+     * // Get one Station
+     * const station = await prisma.station.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends StationFindUniqueArgs>(args: SelectSubset<T, StationFindUniqueArgs<ExtArgs>>): Prisma__StationClient<$Result.GetResult<Prisma.$StationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Station that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {StationFindUniqueOrThrowArgs} args - Arguments to find a Station
+     * @example
+     * // Get one Station
+     * const station = await prisma.station.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends StationFindUniqueOrThrowArgs>(args: SelectSubset<T, StationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__StationClient<$Result.GetResult<Prisma.$StationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Station that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StationFindFirstArgs} args - Arguments to find a Station
+     * @example
+     * // Get one Station
+     * const station = await prisma.station.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends StationFindFirstArgs>(args?: SelectSubset<T, StationFindFirstArgs<ExtArgs>>): Prisma__StationClient<$Result.GetResult<Prisma.$StationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Station that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StationFindFirstOrThrowArgs} args - Arguments to find a Station
+     * @example
+     * // Get one Station
+     * const station = await prisma.station.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends StationFindFirstOrThrowArgs>(args?: SelectSubset<T, StationFindFirstOrThrowArgs<ExtArgs>>): Prisma__StationClient<$Result.GetResult<Prisma.$StationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Stations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Stations
+     * const stations = await prisma.station.findMany()
+     * 
+     * // Get first 10 Stations
+     * const stations = await prisma.station.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const stationWithIdOnly = await prisma.station.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends StationFindManyArgs>(args?: SelectSubset<T, StationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Station.
+     * @param {StationCreateArgs} args - Arguments to create a Station.
+     * @example
+     * // Create one Station
+     * const Station = await prisma.station.create({
+     *   data: {
+     *     // ... data to create a Station
+     *   }
+     * })
+     * 
+     */
+    create<T extends StationCreateArgs>(args: SelectSubset<T, StationCreateArgs<ExtArgs>>): Prisma__StationClient<$Result.GetResult<Prisma.$StationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Stations.
+     * @param {StationCreateManyArgs} args - Arguments to create many Stations.
+     * @example
+     * // Create many Stations
+     * const station = await prisma.station.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends StationCreateManyArgs>(args?: SelectSubset<T, StationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Stations and returns the data saved in the database.
+     * @param {StationCreateManyAndReturnArgs} args - Arguments to create many Stations.
+     * @example
+     * // Create many Stations
+     * const station = await prisma.station.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Stations and only return the `id`
+     * const stationWithIdOnly = await prisma.station.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends StationCreateManyAndReturnArgs>(args?: SelectSubset<T, StationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Station.
+     * @param {StationDeleteArgs} args - Arguments to delete one Station.
+     * @example
+     * // Delete one Station
+     * const Station = await prisma.station.delete({
+     *   where: {
+     *     // ... filter to delete one Station
+     *   }
+     * })
+     * 
+     */
+    delete<T extends StationDeleteArgs>(args: SelectSubset<T, StationDeleteArgs<ExtArgs>>): Prisma__StationClient<$Result.GetResult<Prisma.$StationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Station.
+     * @param {StationUpdateArgs} args - Arguments to update one Station.
+     * @example
+     * // Update one Station
+     * const station = await prisma.station.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends StationUpdateArgs>(args: SelectSubset<T, StationUpdateArgs<ExtArgs>>): Prisma__StationClient<$Result.GetResult<Prisma.$StationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Stations.
+     * @param {StationDeleteManyArgs} args - Arguments to filter Stations to delete.
+     * @example
+     * // Delete a few Stations
+     * const { count } = await prisma.station.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends StationDeleteManyArgs>(args?: SelectSubset<T, StationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Stations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Stations
+     * const station = await prisma.station.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends StationUpdateManyArgs>(args: SelectSubset<T, StationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Stations and returns the data updated in the database.
+     * @param {StationUpdateManyAndReturnArgs} args - Arguments to update many Stations.
+     * @example
+     * // Update many Stations
+     * const station = await prisma.station.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Stations and only return the `id`
+     * const stationWithIdOnly = await prisma.station.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends StationUpdateManyAndReturnArgs>(args: SelectSubset<T, StationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Station.
+     * @param {StationUpsertArgs} args - Arguments to update or create a Station.
+     * @example
+     * // Update or create a Station
+     * const station = await prisma.station.upsert({
+     *   create: {
+     *     // ... data to create a Station
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Station we want to update
+     *   }
+     * })
+     */
+    upsert<T extends StationUpsertArgs>(args: SelectSubset<T, StationUpsertArgs<ExtArgs>>): Prisma__StationClient<$Result.GetResult<Prisma.$StationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Stations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StationCountArgs} args - Arguments to filter Stations to count.
+     * @example
+     * // Count the number of Stations
+     * const count = await prisma.station.count({
+     *   where: {
+     *     // ... the filter for the Stations we want to count
+     *   }
+     * })
+    **/
+    count<T extends StationCountArgs>(
+      args?: Subset<T, StationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], StationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Station.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends StationAggregateArgs>(args: Subset<T, StationAggregateArgs>): Prisma.PrismaPromise<GetStationAggregateType<T>>
+
+    /**
+     * Group by Station.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends StationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: StationGroupByArgs['orderBy'] }
+        : { orderBy?: StationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, StationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetStationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Station model
+   */
+  readonly fields: StationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Station.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__StationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    stops<T extends Station$stopsArgs<ExtArgs> = {}>(args?: Subset<T, Station$stopsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TrainStopPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Station model
+   */
+  interface StationFieldRefs {
+    readonly id: FieldRef<"Station", 'String'>
+    readonly code: FieldRef<"Station", 'String'>
+    readonly name: FieldRef<"Station", 'String'>
+    readonly city: FieldRef<"Station", 'String'>
+    readonly isActive: FieldRef<"Station", 'Boolean'>
+    readonly createdAt: FieldRef<"Station", 'DateTime'>
+    readonly updatedAt: FieldRef<"Station", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Station findUnique
+   */
+  export type StationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Station
+     */
+    select?: StationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Station
+     */
+    omit?: StationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StationInclude<ExtArgs> | null
+    /**
+     * Filter, which Station to fetch.
+     */
+    where: StationWhereUniqueInput
+  }
+
+  /**
+   * Station findUniqueOrThrow
+   */
+  export type StationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Station
+     */
+    select?: StationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Station
+     */
+    omit?: StationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StationInclude<ExtArgs> | null
+    /**
+     * Filter, which Station to fetch.
+     */
+    where: StationWhereUniqueInput
+  }
+
+  /**
+   * Station findFirst
+   */
+  export type StationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Station
+     */
+    select?: StationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Station
+     */
+    omit?: StationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StationInclude<ExtArgs> | null
+    /**
+     * Filter, which Station to fetch.
+     */
+    where?: StationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Stations to fetch.
+     */
+    orderBy?: StationOrderByWithRelationInput | StationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Stations.
+     */
+    cursor?: StationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Stations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Stations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Stations.
+     */
+    distinct?: StationScalarFieldEnum | StationScalarFieldEnum[]
+  }
+
+  /**
+   * Station findFirstOrThrow
+   */
+  export type StationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Station
+     */
+    select?: StationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Station
+     */
+    omit?: StationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StationInclude<ExtArgs> | null
+    /**
+     * Filter, which Station to fetch.
+     */
+    where?: StationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Stations to fetch.
+     */
+    orderBy?: StationOrderByWithRelationInput | StationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Stations.
+     */
+    cursor?: StationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Stations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Stations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Stations.
+     */
+    distinct?: StationScalarFieldEnum | StationScalarFieldEnum[]
+  }
+
+  /**
+   * Station findMany
+   */
+  export type StationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Station
+     */
+    select?: StationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Station
+     */
+    omit?: StationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StationInclude<ExtArgs> | null
+    /**
+     * Filter, which Stations to fetch.
+     */
+    where?: StationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Stations to fetch.
+     */
+    orderBy?: StationOrderByWithRelationInput | StationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Stations.
+     */
+    cursor?: StationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Stations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Stations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Stations.
+     */
+    distinct?: StationScalarFieldEnum | StationScalarFieldEnum[]
+  }
+
+  /**
+   * Station create
+   */
+  export type StationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Station
+     */
+    select?: StationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Station
+     */
+    omit?: StationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Station.
+     */
+    data: XOR<StationCreateInput, StationUncheckedCreateInput>
+  }
+
+  /**
+   * Station createMany
+   */
+  export type StationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Stations.
+     */
+    data: StationCreateManyInput | StationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Station createManyAndReturn
+   */
+  export type StationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Station
+     */
+    select?: StationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Station
+     */
+    omit?: StationOmit<ExtArgs> | null
+    /**
+     * The data used to create many Stations.
+     */
+    data: StationCreateManyInput | StationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Station update
+   */
+  export type StationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Station
+     */
+    select?: StationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Station
+     */
+    omit?: StationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Station.
+     */
+    data: XOR<StationUpdateInput, StationUncheckedUpdateInput>
+    /**
+     * Choose, which Station to update.
+     */
+    where: StationWhereUniqueInput
+  }
+
+  /**
+   * Station updateMany
+   */
+  export type StationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Stations.
+     */
+    data: XOR<StationUpdateManyMutationInput, StationUncheckedUpdateManyInput>
+    /**
+     * Filter which Stations to update
+     */
+    where?: StationWhereInput
+    /**
+     * Limit how many Stations to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Station updateManyAndReturn
+   */
+  export type StationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Station
+     */
+    select?: StationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Station
+     */
+    omit?: StationOmit<ExtArgs> | null
+    /**
+     * The data used to update Stations.
+     */
+    data: XOR<StationUpdateManyMutationInput, StationUncheckedUpdateManyInput>
+    /**
+     * Filter which Stations to update
+     */
+    where?: StationWhereInput
+    /**
+     * Limit how many Stations to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Station upsert
+   */
+  export type StationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Station
+     */
+    select?: StationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Station
+     */
+    omit?: StationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Station to update in case it exists.
+     */
+    where: StationWhereUniqueInput
+    /**
+     * In case the Station found by the `where` argument doesn't exist, create a new Station with this data.
+     */
+    create: XOR<StationCreateInput, StationUncheckedCreateInput>
+    /**
+     * In case the Station was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<StationUpdateInput, StationUncheckedUpdateInput>
+  }
+
+  /**
+   * Station delete
+   */
+  export type StationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Station
+     */
+    select?: StationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Station
+     */
+    omit?: StationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StationInclude<ExtArgs> | null
+    /**
+     * Filter which Station to delete.
+     */
+    where: StationWhereUniqueInput
+  }
+
+  /**
+   * Station deleteMany
+   */
+  export type StationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Stations to delete
+     */
+    where?: StationWhereInput
+    /**
+     * Limit how many Stations to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Station.stops
+   */
+  export type Station$stopsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainStop
+     */
+    select?: TrainStopSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainStop
+     */
+    omit?: TrainStopOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainStopInclude<ExtArgs> | null
+    where?: TrainStopWhereInput
+    orderBy?: TrainStopOrderByWithRelationInput | TrainStopOrderByWithRelationInput[]
+    cursor?: TrainStopWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TrainStopScalarFieldEnum | TrainStopScalarFieldEnum[]
+  }
+
+  /**
+   * Station without action
+   */
+  export type StationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Station
+     */
+    select?: StationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Station
+     */
+    omit?: StationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Train
+   */
+
+  export type AggregateTrain = {
+    _count: TrainCountAggregateOutputType | null
+    _min: TrainMinAggregateOutputType | null
+    _max: TrainMaxAggregateOutputType | null
+  }
+
+  export type TrainMinAggregateOutputType = {
+    id: string | null
+    trainNumber: string | null
+    name: string | null
+    trainType: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TrainMaxAggregateOutputType = {
+    id: string | null
+    trainNumber: string | null
+    name: string | null
+    trainType: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TrainCountAggregateOutputType = {
+    id: number
+    trainNumber: number
+    name: number
+    trainType: number
+    isActive: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TrainMinAggregateInputType = {
+    id?: true
+    trainNumber?: true
+    name?: true
+    trainType?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TrainMaxAggregateInputType = {
+    id?: true
+    trainNumber?: true
+    name?: true
+    trainType?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TrainCountAggregateInputType = {
+    id?: true
+    trainNumber?: true
+    name?: true
+    trainType?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TrainAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Train to aggregate.
+     */
+    where?: TrainWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Trains to fetch.
+     */
+    orderBy?: TrainOrderByWithRelationInput | TrainOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TrainWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Trains from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Trains.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Trains
+    **/
+    _count?: true | TrainCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TrainMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TrainMaxAggregateInputType
+  }
+
+  export type GetTrainAggregateType<T extends TrainAggregateArgs> = {
+        [P in keyof T & keyof AggregateTrain]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTrain[P]>
+      : GetScalarType<T[P], AggregateTrain[P]>
+  }
+
+
+
+
+  export type TrainGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TrainWhereInput
+    orderBy?: TrainOrderByWithAggregationInput | TrainOrderByWithAggregationInput[]
+    by: TrainScalarFieldEnum[] | TrainScalarFieldEnum
+    having?: TrainScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TrainCountAggregateInputType | true
+    _min?: TrainMinAggregateInputType
+    _max?: TrainMaxAggregateInputType
+  }
+
+  export type TrainGroupByOutputType = {
+    id: string
+    trainNumber: string
+    name: string
+    trainType: string
+    isActive: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: TrainCountAggregateOutputType | null
+    _min: TrainMinAggregateOutputType | null
+    _max: TrainMaxAggregateOutputType | null
+  }
+
+  type GetTrainGroupByPayload<T extends TrainGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TrainGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TrainGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TrainGroupByOutputType[P]>
+            : GetScalarType<T[P], TrainGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TrainSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    trainNumber?: boolean
+    name?: boolean
+    trainType?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    schedules?: boolean | Train$schedulesArgs<ExtArgs>
+    _count?: boolean | TrainCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["train"]>
+
+  export type TrainSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    trainNumber?: boolean
+    name?: boolean
+    trainType?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["train"]>
+
+  export type TrainSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    trainNumber?: boolean
+    name?: boolean
+    trainType?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["train"]>
+
+  export type TrainSelectScalar = {
+    id?: boolean
+    trainNumber?: boolean
+    name?: boolean
+    trainType?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type TrainOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "trainNumber" | "name" | "trainType" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["train"]>
+  export type TrainInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    schedules?: boolean | Train$schedulesArgs<ExtArgs>
+    _count?: boolean | TrainCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type TrainIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type TrainIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $TrainPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Train"
+    objects: {
+      schedules: Prisma.$TrainSchedulePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      trainNumber: string
+      name: string
+      trainType: string
+      isActive: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["train"]>
+    composites: {}
+  }
+
+  type TrainGetPayload<S extends boolean | null | undefined | TrainDefaultArgs> = $Result.GetResult<Prisma.$TrainPayload, S>
+
+  type TrainCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TrainFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TrainCountAggregateInputType | true
+    }
+
+  export interface TrainDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Train'], meta: { name: 'Train' } }
+    /**
+     * Find zero or one Train that matches the filter.
+     * @param {TrainFindUniqueArgs} args - Arguments to find a Train
+     * @example
+     * // Get one Train
+     * const train = await prisma.train.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TrainFindUniqueArgs>(args: SelectSubset<T, TrainFindUniqueArgs<ExtArgs>>): Prisma__TrainClient<$Result.GetResult<Prisma.$TrainPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Train that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TrainFindUniqueOrThrowArgs} args - Arguments to find a Train
+     * @example
+     * // Get one Train
+     * const train = await prisma.train.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TrainFindUniqueOrThrowArgs>(args: SelectSubset<T, TrainFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TrainClient<$Result.GetResult<Prisma.$TrainPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Train that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainFindFirstArgs} args - Arguments to find a Train
+     * @example
+     * // Get one Train
+     * const train = await prisma.train.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TrainFindFirstArgs>(args?: SelectSubset<T, TrainFindFirstArgs<ExtArgs>>): Prisma__TrainClient<$Result.GetResult<Prisma.$TrainPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Train that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainFindFirstOrThrowArgs} args - Arguments to find a Train
+     * @example
+     * // Get one Train
+     * const train = await prisma.train.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TrainFindFirstOrThrowArgs>(args?: SelectSubset<T, TrainFindFirstOrThrowArgs<ExtArgs>>): Prisma__TrainClient<$Result.GetResult<Prisma.$TrainPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Trains that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Trains
+     * const trains = await prisma.train.findMany()
+     * 
+     * // Get first 10 Trains
+     * const trains = await prisma.train.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const trainWithIdOnly = await prisma.train.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TrainFindManyArgs>(args?: SelectSubset<T, TrainFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TrainPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Train.
+     * @param {TrainCreateArgs} args - Arguments to create a Train.
+     * @example
+     * // Create one Train
+     * const Train = await prisma.train.create({
+     *   data: {
+     *     // ... data to create a Train
+     *   }
+     * })
+     * 
+     */
+    create<T extends TrainCreateArgs>(args: SelectSubset<T, TrainCreateArgs<ExtArgs>>): Prisma__TrainClient<$Result.GetResult<Prisma.$TrainPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Trains.
+     * @param {TrainCreateManyArgs} args - Arguments to create many Trains.
+     * @example
+     * // Create many Trains
+     * const train = await prisma.train.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TrainCreateManyArgs>(args?: SelectSubset<T, TrainCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Trains and returns the data saved in the database.
+     * @param {TrainCreateManyAndReturnArgs} args - Arguments to create many Trains.
+     * @example
+     * // Create many Trains
+     * const train = await prisma.train.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Trains and only return the `id`
+     * const trainWithIdOnly = await prisma.train.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TrainCreateManyAndReturnArgs>(args?: SelectSubset<T, TrainCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TrainPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Train.
+     * @param {TrainDeleteArgs} args - Arguments to delete one Train.
+     * @example
+     * // Delete one Train
+     * const Train = await prisma.train.delete({
+     *   where: {
+     *     // ... filter to delete one Train
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TrainDeleteArgs>(args: SelectSubset<T, TrainDeleteArgs<ExtArgs>>): Prisma__TrainClient<$Result.GetResult<Prisma.$TrainPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Train.
+     * @param {TrainUpdateArgs} args - Arguments to update one Train.
+     * @example
+     * // Update one Train
+     * const train = await prisma.train.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TrainUpdateArgs>(args: SelectSubset<T, TrainUpdateArgs<ExtArgs>>): Prisma__TrainClient<$Result.GetResult<Prisma.$TrainPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Trains.
+     * @param {TrainDeleteManyArgs} args - Arguments to filter Trains to delete.
+     * @example
+     * // Delete a few Trains
+     * const { count } = await prisma.train.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TrainDeleteManyArgs>(args?: SelectSubset<T, TrainDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Trains.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Trains
+     * const train = await prisma.train.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TrainUpdateManyArgs>(args: SelectSubset<T, TrainUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Trains and returns the data updated in the database.
+     * @param {TrainUpdateManyAndReturnArgs} args - Arguments to update many Trains.
+     * @example
+     * // Update many Trains
+     * const train = await prisma.train.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Trains and only return the `id`
+     * const trainWithIdOnly = await prisma.train.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TrainUpdateManyAndReturnArgs>(args: SelectSubset<T, TrainUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TrainPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Train.
+     * @param {TrainUpsertArgs} args - Arguments to update or create a Train.
+     * @example
+     * // Update or create a Train
+     * const train = await prisma.train.upsert({
+     *   create: {
+     *     // ... data to create a Train
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Train we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TrainUpsertArgs>(args: SelectSubset<T, TrainUpsertArgs<ExtArgs>>): Prisma__TrainClient<$Result.GetResult<Prisma.$TrainPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Trains.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainCountArgs} args - Arguments to filter Trains to count.
+     * @example
+     * // Count the number of Trains
+     * const count = await prisma.train.count({
+     *   where: {
+     *     // ... the filter for the Trains we want to count
+     *   }
+     * })
+    **/
+    count<T extends TrainCountArgs>(
+      args?: Subset<T, TrainCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TrainCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Train.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TrainAggregateArgs>(args: Subset<T, TrainAggregateArgs>): Prisma.PrismaPromise<GetTrainAggregateType<T>>
+
+    /**
+     * Group by Train.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TrainGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TrainGroupByArgs['orderBy'] }
+        : { orderBy?: TrainGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TrainGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTrainGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Train model
+   */
+  readonly fields: TrainFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Train.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TrainClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    schedules<T extends Train$schedulesArgs<ExtArgs> = {}>(args?: Subset<T, Train$schedulesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TrainSchedulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Train model
+   */
+  interface TrainFieldRefs {
+    readonly id: FieldRef<"Train", 'String'>
+    readonly trainNumber: FieldRef<"Train", 'String'>
+    readonly name: FieldRef<"Train", 'String'>
+    readonly trainType: FieldRef<"Train", 'String'>
+    readonly isActive: FieldRef<"Train", 'Boolean'>
+    readonly createdAt: FieldRef<"Train", 'DateTime'>
+    readonly updatedAt: FieldRef<"Train", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Train findUnique
+   */
+  export type TrainFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Train
+     */
+    select?: TrainSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Train
+     */
+    omit?: TrainOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainInclude<ExtArgs> | null
+    /**
+     * Filter, which Train to fetch.
+     */
+    where: TrainWhereUniqueInput
+  }
+
+  /**
+   * Train findUniqueOrThrow
+   */
+  export type TrainFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Train
+     */
+    select?: TrainSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Train
+     */
+    omit?: TrainOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainInclude<ExtArgs> | null
+    /**
+     * Filter, which Train to fetch.
+     */
+    where: TrainWhereUniqueInput
+  }
+
+  /**
+   * Train findFirst
+   */
+  export type TrainFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Train
+     */
+    select?: TrainSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Train
+     */
+    omit?: TrainOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainInclude<ExtArgs> | null
+    /**
+     * Filter, which Train to fetch.
+     */
+    where?: TrainWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Trains to fetch.
+     */
+    orderBy?: TrainOrderByWithRelationInput | TrainOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Trains.
+     */
+    cursor?: TrainWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Trains from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Trains.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Trains.
+     */
+    distinct?: TrainScalarFieldEnum | TrainScalarFieldEnum[]
+  }
+
+  /**
+   * Train findFirstOrThrow
+   */
+  export type TrainFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Train
+     */
+    select?: TrainSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Train
+     */
+    omit?: TrainOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainInclude<ExtArgs> | null
+    /**
+     * Filter, which Train to fetch.
+     */
+    where?: TrainWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Trains to fetch.
+     */
+    orderBy?: TrainOrderByWithRelationInput | TrainOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Trains.
+     */
+    cursor?: TrainWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Trains from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Trains.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Trains.
+     */
+    distinct?: TrainScalarFieldEnum | TrainScalarFieldEnum[]
+  }
+
+  /**
+   * Train findMany
+   */
+  export type TrainFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Train
+     */
+    select?: TrainSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Train
+     */
+    omit?: TrainOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainInclude<ExtArgs> | null
+    /**
+     * Filter, which Trains to fetch.
+     */
+    where?: TrainWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Trains to fetch.
+     */
+    orderBy?: TrainOrderByWithRelationInput | TrainOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Trains.
+     */
+    cursor?: TrainWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Trains from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Trains.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Trains.
+     */
+    distinct?: TrainScalarFieldEnum | TrainScalarFieldEnum[]
+  }
+
+  /**
+   * Train create
+   */
+  export type TrainCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Train
+     */
+    select?: TrainSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Train
+     */
+    omit?: TrainOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Train.
+     */
+    data: XOR<TrainCreateInput, TrainUncheckedCreateInput>
+  }
+
+  /**
+   * Train createMany
+   */
+  export type TrainCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Trains.
+     */
+    data: TrainCreateManyInput | TrainCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Train createManyAndReturn
+   */
+  export type TrainCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Train
+     */
+    select?: TrainSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Train
+     */
+    omit?: TrainOmit<ExtArgs> | null
+    /**
+     * The data used to create many Trains.
+     */
+    data: TrainCreateManyInput | TrainCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Train update
+   */
+  export type TrainUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Train
+     */
+    select?: TrainSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Train
+     */
+    omit?: TrainOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Train.
+     */
+    data: XOR<TrainUpdateInput, TrainUncheckedUpdateInput>
+    /**
+     * Choose, which Train to update.
+     */
+    where: TrainWhereUniqueInput
+  }
+
+  /**
+   * Train updateMany
+   */
+  export type TrainUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Trains.
+     */
+    data: XOR<TrainUpdateManyMutationInput, TrainUncheckedUpdateManyInput>
+    /**
+     * Filter which Trains to update
+     */
+    where?: TrainWhereInput
+    /**
+     * Limit how many Trains to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Train updateManyAndReturn
+   */
+  export type TrainUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Train
+     */
+    select?: TrainSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Train
+     */
+    omit?: TrainOmit<ExtArgs> | null
+    /**
+     * The data used to update Trains.
+     */
+    data: XOR<TrainUpdateManyMutationInput, TrainUncheckedUpdateManyInput>
+    /**
+     * Filter which Trains to update
+     */
+    where?: TrainWhereInput
+    /**
+     * Limit how many Trains to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Train upsert
+   */
+  export type TrainUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Train
+     */
+    select?: TrainSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Train
+     */
+    omit?: TrainOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Train to update in case it exists.
+     */
+    where: TrainWhereUniqueInput
+    /**
+     * In case the Train found by the `where` argument doesn't exist, create a new Train with this data.
+     */
+    create: XOR<TrainCreateInput, TrainUncheckedCreateInput>
+    /**
+     * In case the Train was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TrainUpdateInput, TrainUncheckedUpdateInput>
+  }
+
+  /**
+   * Train delete
+   */
+  export type TrainDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Train
+     */
+    select?: TrainSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Train
+     */
+    omit?: TrainOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainInclude<ExtArgs> | null
+    /**
+     * Filter which Train to delete.
+     */
+    where: TrainWhereUniqueInput
+  }
+
+  /**
+   * Train deleteMany
+   */
+  export type TrainDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Trains to delete
+     */
+    where?: TrainWhereInput
+    /**
+     * Limit how many Trains to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Train.schedules
+   */
+  export type Train$schedulesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainSchedule
+     */
+    select?: TrainScheduleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainSchedule
+     */
+    omit?: TrainScheduleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainScheduleInclude<ExtArgs> | null
+    where?: TrainScheduleWhereInput
+    orderBy?: TrainScheduleOrderByWithRelationInput | TrainScheduleOrderByWithRelationInput[]
+    cursor?: TrainScheduleWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TrainScheduleScalarFieldEnum | TrainScheduleScalarFieldEnum[]
+  }
+
+  /**
+   * Train without action
+   */
+  export type TrainDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Train
+     */
+    select?: TrainSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Train
+     */
+    omit?: TrainOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TrainSchedule
+   */
+
+  export type AggregateTrainSchedule = {
+    _count: TrainScheduleCountAggregateOutputType | null
+    _min: TrainScheduleMinAggregateOutputType | null
+    _max: TrainScheduleMaxAggregateOutputType | null
+  }
+
+  export type TrainScheduleMinAggregateOutputType = {
+    id: string | null
+    trainId: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TrainScheduleMaxAggregateOutputType = {
+    id: string | null
+    trainId: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TrainScheduleCountAggregateOutputType = {
+    id: number
+    trainId: number
+    runningDays: number
+    isActive: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TrainScheduleMinAggregateInputType = {
+    id?: true
+    trainId?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TrainScheduleMaxAggregateInputType = {
+    id?: true
+    trainId?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TrainScheduleCountAggregateInputType = {
+    id?: true
+    trainId?: true
+    runningDays?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TrainScheduleAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TrainSchedule to aggregate.
+     */
+    where?: TrainScheduleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TrainSchedules to fetch.
+     */
+    orderBy?: TrainScheduleOrderByWithRelationInput | TrainScheduleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TrainScheduleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TrainSchedules from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TrainSchedules.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TrainSchedules
+    **/
+    _count?: true | TrainScheduleCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TrainScheduleMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TrainScheduleMaxAggregateInputType
+  }
+
+  export type GetTrainScheduleAggregateType<T extends TrainScheduleAggregateArgs> = {
+        [P in keyof T & keyof AggregateTrainSchedule]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTrainSchedule[P]>
+      : GetScalarType<T[P], AggregateTrainSchedule[P]>
+  }
+
+
+
+
+  export type TrainScheduleGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TrainScheduleWhereInput
+    orderBy?: TrainScheduleOrderByWithAggregationInput | TrainScheduleOrderByWithAggregationInput[]
+    by: TrainScheduleScalarFieldEnum[] | TrainScheduleScalarFieldEnum
+    having?: TrainScheduleScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TrainScheduleCountAggregateInputType | true
+    _min?: TrainScheduleMinAggregateInputType
+    _max?: TrainScheduleMaxAggregateInputType
+  }
+
+  export type TrainScheduleGroupByOutputType = {
+    id: string
+    trainId: string
+    runningDays: $Enums.Weekday[]
+    isActive: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: TrainScheduleCountAggregateOutputType | null
+    _min: TrainScheduleMinAggregateOutputType | null
+    _max: TrainScheduleMaxAggregateOutputType | null
+  }
+
+  type GetTrainScheduleGroupByPayload<T extends TrainScheduleGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TrainScheduleGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TrainScheduleGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TrainScheduleGroupByOutputType[P]>
+            : GetScalarType<T[P], TrainScheduleGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TrainScheduleSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    trainId?: boolean
+    runningDays?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    train?: boolean | TrainDefaultArgs<ExtArgs>
+    stops?: boolean | TrainSchedule$stopsArgs<ExtArgs>
+    _count?: boolean | TrainScheduleCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["trainSchedule"]>
+
+  export type TrainScheduleSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    trainId?: boolean
+    runningDays?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    train?: boolean | TrainDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["trainSchedule"]>
+
+  export type TrainScheduleSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    trainId?: boolean
+    runningDays?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    train?: boolean | TrainDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["trainSchedule"]>
+
+  export type TrainScheduleSelectScalar = {
+    id?: boolean
+    trainId?: boolean
+    runningDays?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type TrainScheduleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "trainId" | "runningDays" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["trainSchedule"]>
+  export type TrainScheduleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    train?: boolean | TrainDefaultArgs<ExtArgs>
+    stops?: boolean | TrainSchedule$stopsArgs<ExtArgs>
+    _count?: boolean | TrainScheduleCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type TrainScheduleIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    train?: boolean | TrainDefaultArgs<ExtArgs>
+  }
+  export type TrainScheduleIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    train?: boolean | TrainDefaultArgs<ExtArgs>
+  }
+
+  export type $TrainSchedulePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TrainSchedule"
+    objects: {
+      train: Prisma.$TrainPayload<ExtArgs>
+      stops: Prisma.$TrainStopPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      trainId: string
+      runningDays: $Enums.Weekday[]
+      isActive: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["trainSchedule"]>
+    composites: {}
+  }
+
+  type TrainScheduleGetPayload<S extends boolean | null | undefined | TrainScheduleDefaultArgs> = $Result.GetResult<Prisma.$TrainSchedulePayload, S>
+
+  type TrainScheduleCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TrainScheduleFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TrainScheduleCountAggregateInputType | true
+    }
+
+  export interface TrainScheduleDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TrainSchedule'], meta: { name: 'TrainSchedule' } }
+    /**
+     * Find zero or one TrainSchedule that matches the filter.
+     * @param {TrainScheduleFindUniqueArgs} args - Arguments to find a TrainSchedule
+     * @example
+     * // Get one TrainSchedule
+     * const trainSchedule = await prisma.trainSchedule.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TrainScheduleFindUniqueArgs>(args: SelectSubset<T, TrainScheduleFindUniqueArgs<ExtArgs>>): Prisma__TrainScheduleClient<$Result.GetResult<Prisma.$TrainSchedulePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TrainSchedule that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TrainScheduleFindUniqueOrThrowArgs} args - Arguments to find a TrainSchedule
+     * @example
+     * // Get one TrainSchedule
+     * const trainSchedule = await prisma.trainSchedule.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TrainScheduleFindUniqueOrThrowArgs>(args: SelectSubset<T, TrainScheduleFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TrainScheduleClient<$Result.GetResult<Prisma.$TrainSchedulePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TrainSchedule that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainScheduleFindFirstArgs} args - Arguments to find a TrainSchedule
+     * @example
+     * // Get one TrainSchedule
+     * const trainSchedule = await prisma.trainSchedule.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TrainScheduleFindFirstArgs>(args?: SelectSubset<T, TrainScheduleFindFirstArgs<ExtArgs>>): Prisma__TrainScheduleClient<$Result.GetResult<Prisma.$TrainSchedulePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TrainSchedule that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainScheduleFindFirstOrThrowArgs} args - Arguments to find a TrainSchedule
+     * @example
+     * // Get one TrainSchedule
+     * const trainSchedule = await prisma.trainSchedule.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TrainScheduleFindFirstOrThrowArgs>(args?: SelectSubset<T, TrainScheduleFindFirstOrThrowArgs<ExtArgs>>): Prisma__TrainScheduleClient<$Result.GetResult<Prisma.$TrainSchedulePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TrainSchedules that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainScheduleFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TrainSchedules
+     * const trainSchedules = await prisma.trainSchedule.findMany()
+     * 
+     * // Get first 10 TrainSchedules
+     * const trainSchedules = await prisma.trainSchedule.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const trainScheduleWithIdOnly = await prisma.trainSchedule.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TrainScheduleFindManyArgs>(args?: SelectSubset<T, TrainScheduleFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TrainSchedulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TrainSchedule.
+     * @param {TrainScheduleCreateArgs} args - Arguments to create a TrainSchedule.
+     * @example
+     * // Create one TrainSchedule
+     * const TrainSchedule = await prisma.trainSchedule.create({
+     *   data: {
+     *     // ... data to create a TrainSchedule
+     *   }
+     * })
+     * 
+     */
+    create<T extends TrainScheduleCreateArgs>(args: SelectSubset<T, TrainScheduleCreateArgs<ExtArgs>>): Prisma__TrainScheduleClient<$Result.GetResult<Prisma.$TrainSchedulePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TrainSchedules.
+     * @param {TrainScheduleCreateManyArgs} args - Arguments to create many TrainSchedules.
+     * @example
+     * // Create many TrainSchedules
+     * const trainSchedule = await prisma.trainSchedule.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TrainScheduleCreateManyArgs>(args?: SelectSubset<T, TrainScheduleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TrainSchedules and returns the data saved in the database.
+     * @param {TrainScheduleCreateManyAndReturnArgs} args - Arguments to create many TrainSchedules.
+     * @example
+     * // Create many TrainSchedules
+     * const trainSchedule = await prisma.trainSchedule.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TrainSchedules and only return the `id`
+     * const trainScheduleWithIdOnly = await prisma.trainSchedule.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TrainScheduleCreateManyAndReturnArgs>(args?: SelectSubset<T, TrainScheduleCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TrainSchedulePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TrainSchedule.
+     * @param {TrainScheduleDeleteArgs} args - Arguments to delete one TrainSchedule.
+     * @example
+     * // Delete one TrainSchedule
+     * const TrainSchedule = await prisma.trainSchedule.delete({
+     *   where: {
+     *     // ... filter to delete one TrainSchedule
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TrainScheduleDeleteArgs>(args: SelectSubset<T, TrainScheduleDeleteArgs<ExtArgs>>): Prisma__TrainScheduleClient<$Result.GetResult<Prisma.$TrainSchedulePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TrainSchedule.
+     * @param {TrainScheduleUpdateArgs} args - Arguments to update one TrainSchedule.
+     * @example
+     * // Update one TrainSchedule
+     * const trainSchedule = await prisma.trainSchedule.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TrainScheduleUpdateArgs>(args: SelectSubset<T, TrainScheduleUpdateArgs<ExtArgs>>): Prisma__TrainScheduleClient<$Result.GetResult<Prisma.$TrainSchedulePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TrainSchedules.
+     * @param {TrainScheduleDeleteManyArgs} args - Arguments to filter TrainSchedules to delete.
+     * @example
+     * // Delete a few TrainSchedules
+     * const { count } = await prisma.trainSchedule.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TrainScheduleDeleteManyArgs>(args?: SelectSubset<T, TrainScheduleDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TrainSchedules.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainScheduleUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TrainSchedules
+     * const trainSchedule = await prisma.trainSchedule.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TrainScheduleUpdateManyArgs>(args: SelectSubset<T, TrainScheduleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TrainSchedules and returns the data updated in the database.
+     * @param {TrainScheduleUpdateManyAndReturnArgs} args - Arguments to update many TrainSchedules.
+     * @example
+     * // Update many TrainSchedules
+     * const trainSchedule = await prisma.trainSchedule.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TrainSchedules and only return the `id`
+     * const trainScheduleWithIdOnly = await prisma.trainSchedule.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TrainScheduleUpdateManyAndReturnArgs>(args: SelectSubset<T, TrainScheduleUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TrainSchedulePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TrainSchedule.
+     * @param {TrainScheduleUpsertArgs} args - Arguments to update or create a TrainSchedule.
+     * @example
+     * // Update or create a TrainSchedule
+     * const trainSchedule = await prisma.trainSchedule.upsert({
+     *   create: {
+     *     // ... data to create a TrainSchedule
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TrainSchedule we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TrainScheduleUpsertArgs>(args: SelectSubset<T, TrainScheduleUpsertArgs<ExtArgs>>): Prisma__TrainScheduleClient<$Result.GetResult<Prisma.$TrainSchedulePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TrainSchedules.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainScheduleCountArgs} args - Arguments to filter TrainSchedules to count.
+     * @example
+     * // Count the number of TrainSchedules
+     * const count = await prisma.trainSchedule.count({
+     *   where: {
+     *     // ... the filter for the TrainSchedules we want to count
+     *   }
+     * })
+    **/
+    count<T extends TrainScheduleCountArgs>(
+      args?: Subset<T, TrainScheduleCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TrainScheduleCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TrainSchedule.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainScheduleAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TrainScheduleAggregateArgs>(args: Subset<T, TrainScheduleAggregateArgs>): Prisma.PrismaPromise<GetTrainScheduleAggregateType<T>>
+
+    /**
+     * Group by TrainSchedule.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainScheduleGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TrainScheduleGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TrainScheduleGroupByArgs['orderBy'] }
+        : { orderBy?: TrainScheduleGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TrainScheduleGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTrainScheduleGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TrainSchedule model
+   */
+  readonly fields: TrainScheduleFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TrainSchedule.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TrainScheduleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    train<T extends TrainDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TrainDefaultArgs<ExtArgs>>): Prisma__TrainClient<$Result.GetResult<Prisma.$TrainPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    stops<T extends TrainSchedule$stopsArgs<ExtArgs> = {}>(args?: Subset<T, TrainSchedule$stopsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TrainStopPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TrainSchedule model
+   */
+  interface TrainScheduleFieldRefs {
+    readonly id: FieldRef<"TrainSchedule", 'String'>
+    readonly trainId: FieldRef<"TrainSchedule", 'String'>
+    readonly runningDays: FieldRef<"TrainSchedule", 'Weekday[]'>
+    readonly isActive: FieldRef<"TrainSchedule", 'Boolean'>
+    readonly createdAt: FieldRef<"TrainSchedule", 'DateTime'>
+    readonly updatedAt: FieldRef<"TrainSchedule", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TrainSchedule findUnique
+   */
+  export type TrainScheduleFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainSchedule
+     */
+    select?: TrainScheduleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainSchedule
+     */
+    omit?: TrainScheduleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainScheduleInclude<ExtArgs> | null
+    /**
+     * Filter, which TrainSchedule to fetch.
+     */
+    where: TrainScheduleWhereUniqueInput
+  }
+
+  /**
+   * TrainSchedule findUniqueOrThrow
+   */
+  export type TrainScheduleFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainSchedule
+     */
+    select?: TrainScheduleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainSchedule
+     */
+    omit?: TrainScheduleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainScheduleInclude<ExtArgs> | null
+    /**
+     * Filter, which TrainSchedule to fetch.
+     */
+    where: TrainScheduleWhereUniqueInput
+  }
+
+  /**
+   * TrainSchedule findFirst
+   */
+  export type TrainScheduleFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainSchedule
+     */
+    select?: TrainScheduleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainSchedule
+     */
+    omit?: TrainScheduleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainScheduleInclude<ExtArgs> | null
+    /**
+     * Filter, which TrainSchedule to fetch.
+     */
+    where?: TrainScheduleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TrainSchedules to fetch.
+     */
+    orderBy?: TrainScheduleOrderByWithRelationInput | TrainScheduleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TrainSchedules.
+     */
+    cursor?: TrainScheduleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TrainSchedules from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TrainSchedules.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TrainSchedules.
+     */
+    distinct?: TrainScheduleScalarFieldEnum | TrainScheduleScalarFieldEnum[]
+  }
+
+  /**
+   * TrainSchedule findFirstOrThrow
+   */
+  export type TrainScheduleFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainSchedule
+     */
+    select?: TrainScheduleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainSchedule
+     */
+    omit?: TrainScheduleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainScheduleInclude<ExtArgs> | null
+    /**
+     * Filter, which TrainSchedule to fetch.
+     */
+    where?: TrainScheduleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TrainSchedules to fetch.
+     */
+    orderBy?: TrainScheduleOrderByWithRelationInput | TrainScheduleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TrainSchedules.
+     */
+    cursor?: TrainScheduleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TrainSchedules from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TrainSchedules.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TrainSchedules.
+     */
+    distinct?: TrainScheduleScalarFieldEnum | TrainScheduleScalarFieldEnum[]
+  }
+
+  /**
+   * TrainSchedule findMany
+   */
+  export type TrainScheduleFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainSchedule
+     */
+    select?: TrainScheduleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainSchedule
+     */
+    omit?: TrainScheduleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainScheduleInclude<ExtArgs> | null
+    /**
+     * Filter, which TrainSchedules to fetch.
+     */
+    where?: TrainScheduleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TrainSchedules to fetch.
+     */
+    orderBy?: TrainScheduleOrderByWithRelationInput | TrainScheduleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TrainSchedules.
+     */
+    cursor?: TrainScheduleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TrainSchedules from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TrainSchedules.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TrainSchedules.
+     */
+    distinct?: TrainScheduleScalarFieldEnum | TrainScheduleScalarFieldEnum[]
+  }
+
+  /**
+   * TrainSchedule create
+   */
+  export type TrainScheduleCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainSchedule
+     */
+    select?: TrainScheduleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainSchedule
+     */
+    omit?: TrainScheduleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainScheduleInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TrainSchedule.
+     */
+    data: XOR<TrainScheduleCreateInput, TrainScheduleUncheckedCreateInput>
+  }
+
+  /**
+   * TrainSchedule createMany
+   */
+  export type TrainScheduleCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TrainSchedules.
+     */
+    data: TrainScheduleCreateManyInput | TrainScheduleCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TrainSchedule createManyAndReturn
+   */
+  export type TrainScheduleCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainSchedule
+     */
+    select?: TrainScheduleSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainSchedule
+     */
+    omit?: TrainScheduleOmit<ExtArgs> | null
+    /**
+     * The data used to create many TrainSchedules.
+     */
+    data: TrainScheduleCreateManyInput | TrainScheduleCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainScheduleIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TrainSchedule update
+   */
+  export type TrainScheduleUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainSchedule
+     */
+    select?: TrainScheduleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainSchedule
+     */
+    omit?: TrainScheduleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainScheduleInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TrainSchedule.
+     */
+    data: XOR<TrainScheduleUpdateInput, TrainScheduleUncheckedUpdateInput>
+    /**
+     * Choose, which TrainSchedule to update.
+     */
+    where: TrainScheduleWhereUniqueInput
+  }
+
+  /**
+   * TrainSchedule updateMany
+   */
+  export type TrainScheduleUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TrainSchedules.
+     */
+    data: XOR<TrainScheduleUpdateManyMutationInput, TrainScheduleUncheckedUpdateManyInput>
+    /**
+     * Filter which TrainSchedules to update
+     */
+    where?: TrainScheduleWhereInput
+    /**
+     * Limit how many TrainSchedules to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TrainSchedule updateManyAndReturn
+   */
+  export type TrainScheduleUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainSchedule
+     */
+    select?: TrainScheduleSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainSchedule
+     */
+    omit?: TrainScheduleOmit<ExtArgs> | null
+    /**
+     * The data used to update TrainSchedules.
+     */
+    data: XOR<TrainScheduleUpdateManyMutationInput, TrainScheduleUncheckedUpdateManyInput>
+    /**
+     * Filter which TrainSchedules to update
+     */
+    where?: TrainScheduleWhereInput
+    /**
+     * Limit how many TrainSchedules to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainScheduleIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TrainSchedule upsert
+   */
+  export type TrainScheduleUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainSchedule
+     */
+    select?: TrainScheduleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainSchedule
+     */
+    omit?: TrainScheduleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainScheduleInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TrainSchedule to update in case it exists.
+     */
+    where: TrainScheduleWhereUniqueInput
+    /**
+     * In case the TrainSchedule found by the `where` argument doesn't exist, create a new TrainSchedule with this data.
+     */
+    create: XOR<TrainScheduleCreateInput, TrainScheduleUncheckedCreateInput>
+    /**
+     * In case the TrainSchedule was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TrainScheduleUpdateInput, TrainScheduleUncheckedUpdateInput>
+  }
+
+  /**
+   * TrainSchedule delete
+   */
+  export type TrainScheduleDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainSchedule
+     */
+    select?: TrainScheduleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainSchedule
+     */
+    omit?: TrainScheduleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainScheduleInclude<ExtArgs> | null
+    /**
+     * Filter which TrainSchedule to delete.
+     */
+    where: TrainScheduleWhereUniqueInput
+  }
+
+  /**
+   * TrainSchedule deleteMany
+   */
+  export type TrainScheduleDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TrainSchedules to delete
+     */
+    where?: TrainScheduleWhereInput
+    /**
+     * Limit how many TrainSchedules to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TrainSchedule.stops
+   */
+  export type TrainSchedule$stopsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainStop
+     */
+    select?: TrainStopSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainStop
+     */
+    omit?: TrainStopOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainStopInclude<ExtArgs> | null
+    where?: TrainStopWhereInput
+    orderBy?: TrainStopOrderByWithRelationInput | TrainStopOrderByWithRelationInput[]
+    cursor?: TrainStopWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TrainStopScalarFieldEnum | TrainStopScalarFieldEnum[]
+  }
+
+  /**
+   * TrainSchedule without action
+   */
+  export type TrainScheduleDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainSchedule
+     */
+    select?: TrainScheduleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainSchedule
+     */
+    omit?: TrainScheduleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainScheduleInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TrainStop
+   */
+
+  export type AggregateTrainStop = {
+    _count: TrainStopCountAggregateOutputType | null
+    _avg: TrainStopAvgAggregateOutputType | null
+    _sum: TrainStopSumAggregateOutputType | null
+    _min: TrainStopMinAggregateOutputType | null
+    _max: TrainStopMaxAggregateOutputType | null
+  }
+
+  export type TrainStopAvgAggregateOutputType = {
+    stopOrder: number | null
+    arrivalDayOffset: number | null
+    departureDayOffset: number | null
+  }
+
+  export type TrainStopSumAggregateOutputType = {
+    stopOrder: number | null
+    arrivalDayOffset: number | null
+    departureDayOffset: number | null
+  }
+
+  export type TrainStopMinAggregateOutputType = {
+    id: string | null
+    scheduleId: string | null
+    stationId: string | null
+    stopOrder: number | null
+    arrivalTime: Date | null
+    departureTime: Date | null
+    arrivalDayOffset: number | null
+    departureDayOffset: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TrainStopMaxAggregateOutputType = {
+    id: string | null
+    scheduleId: string | null
+    stationId: string | null
+    stopOrder: number | null
+    arrivalTime: Date | null
+    departureTime: Date | null
+    arrivalDayOffset: number | null
+    departureDayOffset: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TrainStopCountAggregateOutputType = {
+    id: number
+    scheduleId: number
+    stationId: number
+    stopOrder: number
+    arrivalTime: number
+    departureTime: number
+    arrivalDayOffset: number
+    departureDayOffset: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TrainStopAvgAggregateInputType = {
+    stopOrder?: true
+    arrivalDayOffset?: true
+    departureDayOffset?: true
+  }
+
+  export type TrainStopSumAggregateInputType = {
+    stopOrder?: true
+    arrivalDayOffset?: true
+    departureDayOffset?: true
+  }
+
+  export type TrainStopMinAggregateInputType = {
+    id?: true
+    scheduleId?: true
+    stationId?: true
+    stopOrder?: true
+    arrivalTime?: true
+    departureTime?: true
+    arrivalDayOffset?: true
+    departureDayOffset?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TrainStopMaxAggregateInputType = {
+    id?: true
+    scheduleId?: true
+    stationId?: true
+    stopOrder?: true
+    arrivalTime?: true
+    departureTime?: true
+    arrivalDayOffset?: true
+    departureDayOffset?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TrainStopCountAggregateInputType = {
+    id?: true
+    scheduleId?: true
+    stationId?: true
+    stopOrder?: true
+    arrivalTime?: true
+    departureTime?: true
+    arrivalDayOffset?: true
+    departureDayOffset?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TrainStopAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TrainStop to aggregate.
+     */
+    where?: TrainStopWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TrainStops to fetch.
+     */
+    orderBy?: TrainStopOrderByWithRelationInput | TrainStopOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TrainStopWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TrainStops from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TrainStops.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TrainStops
+    **/
+    _count?: true | TrainStopCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TrainStopAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TrainStopSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TrainStopMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TrainStopMaxAggregateInputType
+  }
+
+  export type GetTrainStopAggregateType<T extends TrainStopAggregateArgs> = {
+        [P in keyof T & keyof AggregateTrainStop]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTrainStop[P]>
+      : GetScalarType<T[P], AggregateTrainStop[P]>
+  }
+
+
+
+
+  export type TrainStopGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TrainStopWhereInput
+    orderBy?: TrainStopOrderByWithAggregationInput | TrainStopOrderByWithAggregationInput[]
+    by: TrainStopScalarFieldEnum[] | TrainStopScalarFieldEnum
+    having?: TrainStopScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TrainStopCountAggregateInputType | true
+    _avg?: TrainStopAvgAggregateInputType
+    _sum?: TrainStopSumAggregateInputType
+    _min?: TrainStopMinAggregateInputType
+    _max?: TrainStopMaxAggregateInputType
+  }
+
+  export type TrainStopGroupByOutputType = {
+    id: string
+    scheduleId: string
+    stationId: string
+    stopOrder: number
+    arrivalTime: Date | null
+    departureTime: Date | null
+    arrivalDayOffset: number
+    departureDayOffset: number
+    createdAt: Date
+    updatedAt: Date
+    _count: TrainStopCountAggregateOutputType | null
+    _avg: TrainStopAvgAggregateOutputType | null
+    _sum: TrainStopSumAggregateOutputType | null
+    _min: TrainStopMinAggregateOutputType | null
+    _max: TrainStopMaxAggregateOutputType | null
+  }
+
+  type GetTrainStopGroupByPayload<T extends TrainStopGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TrainStopGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TrainStopGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TrainStopGroupByOutputType[P]>
+            : GetScalarType<T[P], TrainStopGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TrainStopSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    scheduleId?: boolean
+    stationId?: boolean
+    stopOrder?: boolean
+    arrivalTime?: boolean
+    departureTime?: boolean
+    arrivalDayOffset?: boolean
+    departureDayOffset?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    schedule?: boolean | TrainScheduleDefaultArgs<ExtArgs>
+    station?: boolean | StationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["trainStop"]>
+
+  export type TrainStopSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    scheduleId?: boolean
+    stationId?: boolean
+    stopOrder?: boolean
+    arrivalTime?: boolean
+    departureTime?: boolean
+    arrivalDayOffset?: boolean
+    departureDayOffset?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    schedule?: boolean | TrainScheduleDefaultArgs<ExtArgs>
+    station?: boolean | StationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["trainStop"]>
+
+  export type TrainStopSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    scheduleId?: boolean
+    stationId?: boolean
+    stopOrder?: boolean
+    arrivalTime?: boolean
+    departureTime?: boolean
+    arrivalDayOffset?: boolean
+    departureDayOffset?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    schedule?: boolean | TrainScheduleDefaultArgs<ExtArgs>
+    station?: boolean | StationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["trainStop"]>
+
+  export type TrainStopSelectScalar = {
+    id?: boolean
+    scheduleId?: boolean
+    stationId?: boolean
+    stopOrder?: boolean
+    arrivalTime?: boolean
+    departureTime?: boolean
+    arrivalDayOffset?: boolean
+    departureDayOffset?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type TrainStopOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "scheduleId" | "stationId" | "stopOrder" | "arrivalTime" | "departureTime" | "arrivalDayOffset" | "departureDayOffset" | "createdAt" | "updatedAt", ExtArgs["result"]["trainStop"]>
+  export type TrainStopInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    schedule?: boolean | TrainScheduleDefaultArgs<ExtArgs>
+    station?: boolean | StationDefaultArgs<ExtArgs>
+  }
+  export type TrainStopIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    schedule?: boolean | TrainScheduleDefaultArgs<ExtArgs>
+    station?: boolean | StationDefaultArgs<ExtArgs>
+  }
+  export type TrainStopIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    schedule?: boolean | TrainScheduleDefaultArgs<ExtArgs>
+    station?: boolean | StationDefaultArgs<ExtArgs>
+  }
+
+  export type $TrainStopPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TrainStop"
+    objects: {
+      schedule: Prisma.$TrainSchedulePayload<ExtArgs>
+      station: Prisma.$StationPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      scheduleId: string
+      stationId: string
+      stopOrder: number
+      arrivalTime: Date | null
+      departureTime: Date | null
+      arrivalDayOffset: number
+      departureDayOffset: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["trainStop"]>
+    composites: {}
+  }
+
+  type TrainStopGetPayload<S extends boolean | null | undefined | TrainStopDefaultArgs> = $Result.GetResult<Prisma.$TrainStopPayload, S>
+
+  type TrainStopCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TrainStopFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TrainStopCountAggregateInputType | true
+    }
+
+  export interface TrainStopDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TrainStop'], meta: { name: 'TrainStop' } }
+    /**
+     * Find zero or one TrainStop that matches the filter.
+     * @param {TrainStopFindUniqueArgs} args - Arguments to find a TrainStop
+     * @example
+     * // Get one TrainStop
+     * const trainStop = await prisma.trainStop.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TrainStopFindUniqueArgs>(args: SelectSubset<T, TrainStopFindUniqueArgs<ExtArgs>>): Prisma__TrainStopClient<$Result.GetResult<Prisma.$TrainStopPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TrainStop that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TrainStopFindUniqueOrThrowArgs} args - Arguments to find a TrainStop
+     * @example
+     * // Get one TrainStop
+     * const trainStop = await prisma.trainStop.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TrainStopFindUniqueOrThrowArgs>(args: SelectSubset<T, TrainStopFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TrainStopClient<$Result.GetResult<Prisma.$TrainStopPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TrainStop that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainStopFindFirstArgs} args - Arguments to find a TrainStop
+     * @example
+     * // Get one TrainStop
+     * const trainStop = await prisma.trainStop.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TrainStopFindFirstArgs>(args?: SelectSubset<T, TrainStopFindFirstArgs<ExtArgs>>): Prisma__TrainStopClient<$Result.GetResult<Prisma.$TrainStopPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TrainStop that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainStopFindFirstOrThrowArgs} args - Arguments to find a TrainStop
+     * @example
+     * // Get one TrainStop
+     * const trainStop = await prisma.trainStop.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TrainStopFindFirstOrThrowArgs>(args?: SelectSubset<T, TrainStopFindFirstOrThrowArgs<ExtArgs>>): Prisma__TrainStopClient<$Result.GetResult<Prisma.$TrainStopPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TrainStops that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainStopFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TrainStops
+     * const trainStops = await prisma.trainStop.findMany()
+     * 
+     * // Get first 10 TrainStops
+     * const trainStops = await prisma.trainStop.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const trainStopWithIdOnly = await prisma.trainStop.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TrainStopFindManyArgs>(args?: SelectSubset<T, TrainStopFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TrainStopPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TrainStop.
+     * @param {TrainStopCreateArgs} args - Arguments to create a TrainStop.
+     * @example
+     * // Create one TrainStop
+     * const TrainStop = await prisma.trainStop.create({
+     *   data: {
+     *     // ... data to create a TrainStop
+     *   }
+     * })
+     * 
+     */
+    create<T extends TrainStopCreateArgs>(args: SelectSubset<T, TrainStopCreateArgs<ExtArgs>>): Prisma__TrainStopClient<$Result.GetResult<Prisma.$TrainStopPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TrainStops.
+     * @param {TrainStopCreateManyArgs} args - Arguments to create many TrainStops.
+     * @example
+     * // Create many TrainStops
+     * const trainStop = await prisma.trainStop.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TrainStopCreateManyArgs>(args?: SelectSubset<T, TrainStopCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TrainStops and returns the data saved in the database.
+     * @param {TrainStopCreateManyAndReturnArgs} args - Arguments to create many TrainStops.
+     * @example
+     * // Create many TrainStops
+     * const trainStop = await prisma.trainStop.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TrainStops and only return the `id`
+     * const trainStopWithIdOnly = await prisma.trainStop.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TrainStopCreateManyAndReturnArgs>(args?: SelectSubset<T, TrainStopCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TrainStopPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TrainStop.
+     * @param {TrainStopDeleteArgs} args - Arguments to delete one TrainStop.
+     * @example
+     * // Delete one TrainStop
+     * const TrainStop = await prisma.trainStop.delete({
+     *   where: {
+     *     // ... filter to delete one TrainStop
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TrainStopDeleteArgs>(args: SelectSubset<T, TrainStopDeleteArgs<ExtArgs>>): Prisma__TrainStopClient<$Result.GetResult<Prisma.$TrainStopPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TrainStop.
+     * @param {TrainStopUpdateArgs} args - Arguments to update one TrainStop.
+     * @example
+     * // Update one TrainStop
+     * const trainStop = await prisma.trainStop.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TrainStopUpdateArgs>(args: SelectSubset<T, TrainStopUpdateArgs<ExtArgs>>): Prisma__TrainStopClient<$Result.GetResult<Prisma.$TrainStopPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TrainStops.
+     * @param {TrainStopDeleteManyArgs} args - Arguments to filter TrainStops to delete.
+     * @example
+     * // Delete a few TrainStops
+     * const { count } = await prisma.trainStop.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TrainStopDeleteManyArgs>(args?: SelectSubset<T, TrainStopDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TrainStops.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainStopUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TrainStops
+     * const trainStop = await prisma.trainStop.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TrainStopUpdateManyArgs>(args: SelectSubset<T, TrainStopUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TrainStops and returns the data updated in the database.
+     * @param {TrainStopUpdateManyAndReturnArgs} args - Arguments to update many TrainStops.
+     * @example
+     * // Update many TrainStops
+     * const trainStop = await prisma.trainStop.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TrainStops and only return the `id`
+     * const trainStopWithIdOnly = await prisma.trainStop.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TrainStopUpdateManyAndReturnArgs>(args: SelectSubset<T, TrainStopUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TrainStopPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TrainStop.
+     * @param {TrainStopUpsertArgs} args - Arguments to update or create a TrainStop.
+     * @example
+     * // Update or create a TrainStop
+     * const trainStop = await prisma.trainStop.upsert({
+     *   create: {
+     *     // ... data to create a TrainStop
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TrainStop we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TrainStopUpsertArgs>(args: SelectSubset<T, TrainStopUpsertArgs<ExtArgs>>): Prisma__TrainStopClient<$Result.GetResult<Prisma.$TrainStopPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TrainStops.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainStopCountArgs} args - Arguments to filter TrainStops to count.
+     * @example
+     * // Count the number of TrainStops
+     * const count = await prisma.trainStop.count({
+     *   where: {
+     *     // ... the filter for the TrainStops we want to count
+     *   }
+     * })
+    **/
+    count<T extends TrainStopCountArgs>(
+      args?: Subset<T, TrainStopCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TrainStopCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TrainStop.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainStopAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TrainStopAggregateArgs>(args: Subset<T, TrainStopAggregateArgs>): Prisma.PrismaPromise<GetTrainStopAggregateType<T>>
+
+    /**
+     * Group by TrainStop.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TrainStopGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TrainStopGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TrainStopGroupByArgs['orderBy'] }
+        : { orderBy?: TrainStopGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TrainStopGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTrainStopGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TrainStop model
+   */
+  readonly fields: TrainStopFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TrainStop.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TrainStopClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    schedule<T extends TrainScheduleDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TrainScheduleDefaultArgs<ExtArgs>>): Prisma__TrainScheduleClient<$Result.GetResult<Prisma.$TrainSchedulePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    station<T extends StationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, StationDefaultArgs<ExtArgs>>): Prisma__StationClient<$Result.GetResult<Prisma.$StationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TrainStop model
+   */
+  interface TrainStopFieldRefs {
+    readonly id: FieldRef<"TrainStop", 'String'>
+    readonly scheduleId: FieldRef<"TrainStop", 'String'>
+    readonly stationId: FieldRef<"TrainStop", 'String'>
+    readonly stopOrder: FieldRef<"TrainStop", 'Int'>
+    readonly arrivalTime: FieldRef<"TrainStop", 'DateTime'>
+    readonly departureTime: FieldRef<"TrainStop", 'DateTime'>
+    readonly arrivalDayOffset: FieldRef<"TrainStop", 'Int'>
+    readonly departureDayOffset: FieldRef<"TrainStop", 'Int'>
+    readonly createdAt: FieldRef<"TrainStop", 'DateTime'>
+    readonly updatedAt: FieldRef<"TrainStop", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TrainStop findUnique
+   */
+  export type TrainStopFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainStop
+     */
+    select?: TrainStopSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainStop
+     */
+    omit?: TrainStopOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainStopInclude<ExtArgs> | null
+    /**
+     * Filter, which TrainStop to fetch.
+     */
+    where: TrainStopWhereUniqueInput
+  }
+
+  /**
+   * TrainStop findUniqueOrThrow
+   */
+  export type TrainStopFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainStop
+     */
+    select?: TrainStopSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainStop
+     */
+    omit?: TrainStopOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainStopInclude<ExtArgs> | null
+    /**
+     * Filter, which TrainStop to fetch.
+     */
+    where: TrainStopWhereUniqueInput
+  }
+
+  /**
+   * TrainStop findFirst
+   */
+  export type TrainStopFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainStop
+     */
+    select?: TrainStopSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainStop
+     */
+    omit?: TrainStopOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainStopInclude<ExtArgs> | null
+    /**
+     * Filter, which TrainStop to fetch.
+     */
+    where?: TrainStopWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TrainStops to fetch.
+     */
+    orderBy?: TrainStopOrderByWithRelationInput | TrainStopOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TrainStops.
+     */
+    cursor?: TrainStopWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TrainStops from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TrainStops.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TrainStops.
+     */
+    distinct?: TrainStopScalarFieldEnum | TrainStopScalarFieldEnum[]
+  }
+
+  /**
+   * TrainStop findFirstOrThrow
+   */
+  export type TrainStopFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainStop
+     */
+    select?: TrainStopSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainStop
+     */
+    omit?: TrainStopOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainStopInclude<ExtArgs> | null
+    /**
+     * Filter, which TrainStop to fetch.
+     */
+    where?: TrainStopWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TrainStops to fetch.
+     */
+    orderBy?: TrainStopOrderByWithRelationInput | TrainStopOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TrainStops.
+     */
+    cursor?: TrainStopWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TrainStops from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TrainStops.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TrainStops.
+     */
+    distinct?: TrainStopScalarFieldEnum | TrainStopScalarFieldEnum[]
+  }
+
+  /**
+   * TrainStop findMany
+   */
+  export type TrainStopFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainStop
+     */
+    select?: TrainStopSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainStop
+     */
+    omit?: TrainStopOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainStopInclude<ExtArgs> | null
+    /**
+     * Filter, which TrainStops to fetch.
+     */
+    where?: TrainStopWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TrainStops to fetch.
+     */
+    orderBy?: TrainStopOrderByWithRelationInput | TrainStopOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TrainStops.
+     */
+    cursor?: TrainStopWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TrainStops from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TrainStops.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TrainStops.
+     */
+    distinct?: TrainStopScalarFieldEnum | TrainStopScalarFieldEnum[]
+  }
+
+  /**
+   * TrainStop create
+   */
+  export type TrainStopCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainStop
+     */
+    select?: TrainStopSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainStop
+     */
+    omit?: TrainStopOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainStopInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TrainStop.
+     */
+    data: XOR<TrainStopCreateInput, TrainStopUncheckedCreateInput>
+  }
+
+  /**
+   * TrainStop createMany
+   */
+  export type TrainStopCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TrainStops.
+     */
+    data: TrainStopCreateManyInput | TrainStopCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TrainStop createManyAndReturn
+   */
+  export type TrainStopCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainStop
+     */
+    select?: TrainStopSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainStop
+     */
+    omit?: TrainStopOmit<ExtArgs> | null
+    /**
+     * The data used to create many TrainStops.
+     */
+    data: TrainStopCreateManyInput | TrainStopCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainStopIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TrainStop update
+   */
+  export type TrainStopUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainStop
+     */
+    select?: TrainStopSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainStop
+     */
+    omit?: TrainStopOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainStopInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TrainStop.
+     */
+    data: XOR<TrainStopUpdateInput, TrainStopUncheckedUpdateInput>
+    /**
+     * Choose, which TrainStop to update.
+     */
+    where: TrainStopWhereUniqueInput
+  }
+
+  /**
+   * TrainStop updateMany
+   */
+  export type TrainStopUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TrainStops.
+     */
+    data: XOR<TrainStopUpdateManyMutationInput, TrainStopUncheckedUpdateManyInput>
+    /**
+     * Filter which TrainStops to update
+     */
+    where?: TrainStopWhereInput
+    /**
+     * Limit how many TrainStops to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TrainStop updateManyAndReturn
+   */
+  export type TrainStopUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainStop
+     */
+    select?: TrainStopSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainStop
+     */
+    omit?: TrainStopOmit<ExtArgs> | null
+    /**
+     * The data used to update TrainStops.
+     */
+    data: XOR<TrainStopUpdateManyMutationInput, TrainStopUncheckedUpdateManyInput>
+    /**
+     * Filter which TrainStops to update
+     */
+    where?: TrainStopWhereInput
+    /**
+     * Limit how many TrainStops to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainStopIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TrainStop upsert
+   */
+  export type TrainStopUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainStop
+     */
+    select?: TrainStopSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainStop
+     */
+    omit?: TrainStopOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainStopInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TrainStop to update in case it exists.
+     */
+    where: TrainStopWhereUniqueInput
+    /**
+     * In case the TrainStop found by the `where` argument doesn't exist, create a new TrainStop with this data.
+     */
+    create: XOR<TrainStopCreateInput, TrainStopUncheckedCreateInput>
+    /**
+     * In case the TrainStop was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TrainStopUpdateInput, TrainStopUncheckedUpdateInput>
+  }
+
+  /**
+   * TrainStop delete
+   */
+  export type TrainStopDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainStop
+     */
+    select?: TrainStopSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainStop
+     */
+    omit?: TrainStopOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainStopInclude<ExtArgs> | null
+    /**
+     * Filter which TrainStop to delete.
+     */
+    where: TrainStopWhereUniqueInput
+  }
+
+  /**
+   * TrainStop deleteMany
+   */
+  export type TrainStopDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TrainStops to delete
+     */
+    where?: TrainStopWhereInput
+    /**
+     * Limit how many TrainStops to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TrainStop without action
+   */
+  export type TrainStopDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TrainStop
+     */
+    select?: TrainStopSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TrainStop
+     */
+    omit?: TrainStopOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TrainStopInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -5689,6 +10650,60 @@ export namespace Prisma {
   export type VerificationScalarFieldEnum = (typeof VerificationScalarFieldEnum)[keyof typeof VerificationScalarFieldEnum]
 
 
+  export const StationScalarFieldEnum: {
+    id: 'id',
+    code: 'code',
+    name: 'name',
+    city: 'city',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type StationScalarFieldEnum = (typeof StationScalarFieldEnum)[keyof typeof StationScalarFieldEnum]
+
+
+  export const TrainScalarFieldEnum: {
+    id: 'id',
+    trainNumber: 'trainNumber',
+    name: 'name',
+    trainType: 'trainType',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TrainScalarFieldEnum = (typeof TrainScalarFieldEnum)[keyof typeof TrainScalarFieldEnum]
+
+
+  export const TrainScheduleScalarFieldEnum: {
+    id: 'id',
+    trainId: 'trainId',
+    runningDays: 'runningDays',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TrainScheduleScalarFieldEnum = (typeof TrainScheduleScalarFieldEnum)[keyof typeof TrainScheduleScalarFieldEnum]
+
+
+  export const TrainStopScalarFieldEnum: {
+    id: 'id',
+    scheduleId: 'scheduleId',
+    stationId: 'stationId',
+    stopOrder: 'stopOrder',
+    arrivalTime: 'arrivalTime',
+    departureTime: 'departureTime',
+    arrivalDayOffset: 'arrivalDayOffset',
+    departureDayOffset: 'departureDayOffset',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TrainStopScalarFieldEnum = (typeof TrainStopScalarFieldEnum)[keyof typeof TrainStopScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -5722,49 +10737,77 @@ export namespace Prisma {
    * Reference to a field of type 'String'
    */
   export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
-
+    
 
 
   /**
    * Reference to a field of type 'String[]'
    */
   export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
-
+    
 
 
   /**
    * Reference to a field of type 'Boolean'
    */
   export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
-
+    
 
 
   /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-
+    
 
 
   /**
    * Reference to a field of type 'DateTime[]'
    */
   export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
 
+
+  /**
+   * Reference to a field of type 'Weekday[]'
+   */
+  export type ListEnumWeekdayFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Weekday[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Weekday'
+   */
+  export type EnumWeekdayFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Weekday'>
+    
 
 
   /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-
+    
 
 
   /**
    * Reference to a field of type 'Int[]'
    */
   export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
 
+
+  /**
+   * Reference to a field of type 'Float'
+   */
+  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float[]'
+   */
+  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
   /**
    * Deep Input Types
    */
@@ -6058,6 +11101,286 @@ export namespace Prisma {
     expiresAt?: DateTimeWithAggregatesFilter<"Verification"> | Date | string
     createdAt?: DateTimeWithAggregatesFilter<"Verification"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Verification"> | Date | string
+  }
+
+  export type StationWhereInput = {
+    AND?: StationWhereInput | StationWhereInput[]
+    OR?: StationWhereInput[]
+    NOT?: StationWhereInput | StationWhereInput[]
+    id?: StringFilter<"Station"> | string
+    code?: StringFilter<"Station"> | string
+    name?: StringFilter<"Station"> | string
+    city?: StringFilter<"Station"> | string
+    isActive?: BoolFilter<"Station"> | boolean
+    createdAt?: DateTimeFilter<"Station"> | Date | string
+    updatedAt?: DateTimeFilter<"Station"> | Date | string
+    stops?: TrainStopListRelationFilter
+  }
+
+  export type StationOrderByWithRelationInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    city?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    stops?: TrainStopOrderByRelationAggregateInput
+  }
+
+  export type StationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    code?: string
+    AND?: StationWhereInput | StationWhereInput[]
+    OR?: StationWhereInput[]
+    NOT?: StationWhereInput | StationWhereInput[]
+    name?: StringFilter<"Station"> | string
+    city?: StringFilter<"Station"> | string
+    isActive?: BoolFilter<"Station"> | boolean
+    createdAt?: DateTimeFilter<"Station"> | Date | string
+    updatedAt?: DateTimeFilter<"Station"> | Date | string
+    stops?: TrainStopListRelationFilter
+  }, "id" | "code">
+
+  export type StationOrderByWithAggregationInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    city?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: StationCountOrderByAggregateInput
+    _max?: StationMaxOrderByAggregateInput
+    _min?: StationMinOrderByAggregateInput
+  }
+
+  export type StationScalarWhereWithAggregatesInput = {
+    AND?: StationScalarWhereWithAggregatesInput | StationScalarWhereWithAggregatesInput[]
+    OR?: StationScalarWhereWithAggregatesInput[]
+    NOT?: StationScalarWhereWithAggregatesInput | StationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Station"> | string
+    code?: StringWithAggregatesFilter<"Station"> | string
+    name?: StringWithAggregatesFilter<"Station"> | string
+    city?: StringWithAggregatesFilter<"Station"> | string
+    isActive?: BoolWithAggregatesFilter<"Station"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"Station"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Station"> | Date | string
+  }
+
+  export type TrainWhereInput = {
+    AND?: TrainWhereInput | TrainWhereInput[]
+    OR?: TrainWhereInput[]
+    NOT?: TrainWhereInput | TrainWhereInput[]
+    id?: StringFilter<"Train"> | string
+    trainNumber?: StringFilter<"Train"> | string
+    name?: StringFilter<"Train"> | string
+    trainType?: StringFilter<"Train"> | string
+    isActive?: BoolFilter<"Train"> | boolean
+    createdAt?: DateTimeFilter<"Train"> | Date | string
+    updatedAt?: DateTimeFilter<"Train"> | Date | string
+    schedules?: TrainScheduleListRelationFilter
+  }
+
+  export type TrainOrderByWithRelationInput = {
+    id?: SortOrder
+    trainNumber?: SortOrder
+    name?: SortOrder
+    trainType?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    schedules?: TrainScheduleOrderByRelationAggregateInput
+  }
+
+  export type TrainWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    trainNumber?: string
+    AND?: TrainWhereInput | TrainWhereInput[]
+    OR?: TrainWhereInput[]
+    NOT?: TrainWhereInput | TrainWhereInput[]
+    name?: StringFilter<"Train"> | string
+    trainType?: StringFilter<"Train"> | string
+    isActive?: BoolFilter<"Train"> | boolean
+    createdAt?: DateTimeFilter<"Train"> | Date | string
+    updatedAt?: DateTimeFilter<"Train"> | Date | string
+    schedules?: TrainScheduleListRelationFilter
+  }, "id" | "trainNumber">
+
+  export type TrainOrderByWithAggregationInput = {
+    id?: SortOrder
+    trainNumber?: SortOrder
+    name?: SortOrder
+    trainType?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: TrainCountOrderByAggregateInput
+    _max?: TrainMaxOrderByAggregateInput
+    _min?: TrainMinOrderByAggregateInput
+  }
+
+  export type TrainScalarWhereWithAggregatesInput = {
+    AND?: TrainScalarWhereWithAggregatesInput | TrainScalarWhereWithAggregatesInput[]
+    OR?: TrainScalarWhereWithAggregatesInput[]
+    NOT?: TrainScalarWhereWithAggregatesInput | TrainScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Train"> | string
+    trainNumber?: StringWithAggregatesFilter<"Train"> | string
+    name?: StringWithAggregatesFilter<"Train"> | string
+    trainType?: StringWithAggregatesFilter<"Train"> | string
+    isActive?: BoolWithAggregatesFilter<"Train"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"Train"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Train"> | Date | string
+  }
+
+  export type TrainScheduleWhereInput = {
+    AND?: TrainScheduleWhereInput | TrainScheduleWhereInput[]
+    OR?: TrainScheduleWhereInput[]
+    NOT?: TrainScheduleWhereInput | TrainScheduleWhereInput[]
+    id?: StringFilter<"TrainSchedule"> | string
+    trainId?: StringFilter<"TrainSchedule"> | string
+    runningDays?: EnumWeekdayNullableListFilter<"TrainSchedule">
+    isActive?: BoolFilter<"TrainSchedule"> | boolean
+    createdAt?: DateTimeFilter<"TrainSchedule"> | Date | string
+    updatedAt?: DateTimeFilter<"TrainSchedule"> | Date | string
+    train?: XOR<TrainScalarRelationFilter, TrainWhereInput>
+    stops?: TrainStopListRelationFilter
+  }
+
+  export type TrainScheduleOrderByWithRelationInput = {
+    id?: SortOrder
+    trainId?: SortOrder
+    runningDays?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    train?: TrainOrderByWithRelationInput
+    stops?: TrainStopOrderByRelationAggregateInput
+  }
+
+  export type TrainScheduleWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: TrainScheduleWhereInput | TrainScheduleWhereInput[]
+    OR?: TrainScheduleWhereInput[]
+    NOT?: TrainScheduleWhereInput | TrainScheduleWhereInput[]
+    trainId?: StringFilter<"TrainSchedule"> | string
+    runningDays?: EnumWeekdayNullableListFilter<"TrainSchedule">
+    isActive?: BoolFilter<"TrainSchedule"> | boolean
+    createdAt?: DateTimeFilter<"TrainSchedule"> | Date | string
+    updatedAt?: DateTimeFilter<"TrainSchedule"> | Date | string
+    train?: XOR<TrainScalarRelationFilter, TrainWhereInput>
+    stops?: TrainStopListRelationFilter
+  }, "id">
+
+  export type TrainScheduleOrderByWithAggregationInput = {
+    id?: SortOrder
+    trainId?: SortOrder
+    runningDays?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: TrainScheduleCountOrderByAggregateInput
+    _max?: TrainScheduleMaxOrderByAggregateInput
+    _min?: TrainScheduleMinOrderByAggregateInput
+  }
+
+  export type TrainScheduleScalarWhereWithAggregatesInput = {
+    AND?: TrainScheduleScalarWhereWithAggregatesInput | TrainScheduleScalarWhereWithAggregatesInput[]
+    OR?: TrainScheduleScalarWhereWithAggregatesInput[]
+    NOT?: TrainScheduleScalarWhereWithAggregatesInput | TrainScheduleScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TrainSchedule"> | string
+    trainId?: StringWithAggregatesFilter<"TrainSchedule"> | string
+    runningDays?: EnumWeekdayNullableListFilter<"TrainSchedule">
+    isActive?: BoolWithAggregatesFilter<"TrainSchedule"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"TrainSchedule"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"TrainSchedule"> | Date | string
+  }
+
+  export type TrainStopWhereInput = {
+    AND?: TrainStopWhereInput | TrainStopWhereInput[]
+    OR?: TrainStopWhereInput[]
+    NOT?: TrainStopWhereInput | TrainStopWhereInput[]
+    id?: StringFilter<"TrainStop"> | string
+    scheduleId?: StringFilter<"TrainStop"> | string
+    stationId?: StringFilter<"TrainStop"> | string
+    stopOrder?: IntFilter<"TrainStop"> | number
+    arrivalTime?: DateTimeNullableFilter<"TrainStop"> | Date | string | null
+    departureTime?: DateTimeNullableFilter<"TrainStop"> | Date | string | null
+    arrivalDayOffset?: IntFilter<"TrainStop"> | number
+    departureDayOffset?: IntFilter<"TrainStop"> | number
+    createdAt?: DateTimeFilter<"TrainStop"> | Date | string
+    updatedAt?: DateTimeFilter<"TrainStop"> | Date | string
+    schedule?: XOR<TrainScheduleScalarRelationFilter, TrainScheduleWhereInput>
+    station?: XOR<StationScalarRelationFilter, StationWhereInput>
+  }
+
+  export type TrainStopOrderByWithRelationInput = {
+    id?: SortOrder
+    scheduleId?: SortOrder
+    stationId?: SortOrder
+    stopOrder?: SortOrder
+    arrivalTime?: SortOrderInput | SortOrder
+    departureTime?: SortOrderInput | SortOrder
+    arrivalDayOffset?: SortOrder
+    departureDayOffset?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    schedule?: TrainScheduleOrderByWithRelationInput
+    station?: StationOrderByWithRelationInput
+  }
+
+  export type TrainStopWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    scheduleId_stopOrder?: TrainStopScheduleIdStopOrderCompoundUniqueInput
+    scheduleId_stationId?: TrainStopScheduleIdStationIdCompoundUniqueInput
+    AND?: TrainStopWhereInput | TrainStopWhereInput[]
+    OR?: TrainStopWhereInput[]
+    NOT?: TrainStopWhereInput | TrainStopWhereInput[]
+    scheduleId?: StringFilter<"TrainStop"> | string
+    stationId?: StringFilter<"TrainStop"> | string
+    stopOrder?: IntFilter<"TrainStop"> | number
+    arrivalTime?: DateTimeNullableFilter<"TrainStop"> | Date | string | null
+    departureTime?: DateTimeNullableFilter<"TrainStop"> | Date | string | null
+    arrivalDayOffset?: IntFilter<"TrainStop"> | number
+    departureDayOffset?: IntFilter<"TrainStop"> | number
+    createdAt?: DateTimeFilter<"TrainStop"> | Date | string
+    updatedAt?: DateTimeFilter<"TrainStop"> | Date | string
+    schedule?: XOR<TrainScheduleScalarRelationFilter, TrainScheduleWhereInput>
+    station?: XOR<StationScalarRelationFilter, StationWhereInput>
+  }, "id" | "scheduleId_stopOrder" | "scheduleId_stationId">
+
+  export type TrainStopOrderByWithAggregationInput = {
+    id?: SortOrder
+    scheduleId?: SortOrder
+    stationId?: SortOrder
+    stopOrder?: SortOrder
+    arrivalTime?: SortOrderInput | SortOrder
+    departureTime?: SortOrderInput | SortOrder
+    arrivalDayOffset?: SortOrder
+    departureDayOffset?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: TrainStopCountOrderByAggregateInput
+    _avg?: TrainStopAvgOrderByAggregateInput
+    _max?: TrainStopMaxOrderByAggregateInput
+    _min?: TrainStopMinOrderByAggregateInput
+    _sum?: TrainStopSumOrderByAggregateInput
+  }
+
+  export type TrainStopScalarWhereWithAggregatesInput = {
+    AND?: TrainStopScalarWhereWithAggregatesInput | TrainStopScalarWhereWithAggregatesInput[]
+    OR?: TrainStopScalarWhereWithAggregatesInput[]
+    NOT?: TrainStopScalarWhereWithAggregatesInput | TrainStopScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TrainStop"> | string
+    scheduleId?: StringWithAggregatesFilter<"TrainStop"> | string
+    stationId?: StringWithAggregatesFilter<"TrainStop"> | string
+    stopOrder?: IntWithAggregatesFilter<"TrainStop"> | number
+    arrivalTime?: DateTimeNullableWithAggregatesFilter<"TrainStop"> | Date | string | null
+    departureTime?: DateTimeNullableWithAggregatesFilter<"TrainStop"> | Date | string | null
+    arrivalDayOffset?: IntWithAggregatesFilter<"TrainStop"> | number
+    departureDayOffset?: IntWithAggregatesFilter<"TrainStop"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"TrainStop"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"TrainStop"> | Date | string
   }
 
   export type UserCreateInput = {
@@ -6388,6 +11711,309 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type StationCreateInput = {
+    id?: string
+    code: string
+    name: string
+    city: string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    stops?: TrainStopCreateNestedManyWithoutStationInput
+  }
+
+  export type StationUncheckedCreateInput = {
+    id?: string
+    code: string
+    name: string
+    city: string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    stops?: TrainStopUncheckedCreateNestedManyWithoutStationInput
+  }
+
+  export type StationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stops?: TrainStopUpdateManyWithoutStationNestedInput
+  }
+
+  export type StationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stops?: TrainStopUncheckedUpdateManyWithoutStationNestedInput
+  }
+
+  export type StationCreateManyInput = {
+    id?: string
+    code: string
+    name: string
+    city: string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type StationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TrainCreateInput = {
+    id?: string
+    trainNumber: string
+    name: string
+    trainType: string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    schedules?: TrainScheduleCreateNestedManyWithoutTrainInput
+  }
+
+  export type TrainUncheckedCreateInput = {
+    id?: string
+    trainNumber: string
+    name: string
+    trainType: string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    schedules?: TrainScheduleUncheckedCreateNestedManyWithoutTrainInput
+  }
+
+  export type TrainUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trainNumber?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    trainType?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    schedules?: TrainScheduleUpdateManyWithoutTrainNestedInput
+  }
+
+  export type TrainUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trainNumber?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    trainType?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    schedules?: TrainScheduleUncheckedUpdateManyWithoutTrainNestedInput
+  }
+
+  export type TrainCreateManyInput = {
+    id?: string
+    trainNumber: string
+    name: string
+    trainType: string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TrainUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trainNumber?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    trainType?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TrainUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trainNumber?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    trainType?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TrainScheduleCreateInput = {
+    id?: string
+    runningDays?: TrainScheduleCreaterunningDaysInput | $Enums.Weekday[]
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    train: TrainCreateNestedOneWithoutSchedulesInput
+    stops?: TrainStopCreateNestedManyWithoutScheduleInput
+  }
+
+  export type TrainScheduleUncheckedCreateInput = {
+    id?: string
+    trainId: string
+    runningDays?: TrainScheduleCreaterunningDaysInput | $Enums.Weekday[]
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    stops?: TrainStopUncheckedCreateNestedManyWithoutScheduleInput
+  }
+
+  export type TrainScheduleUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    runningDays?: TrainScheduleUpdaterunningDaysInput | $Enums.Weekday[]
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    train?: TrainUpdateOneRequiredWithoutSchedulesNestedInput
+    stops?: TrainStopUpdateManyWithoutScheduleNestedInput
+  }
+
+  export type TrainScheduleUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trainId?: StringFieldUpdateOperationsInput | string
+    runningDays?: TrainScheduleUpdaterunningDaysInput | $Enums.Weekday[]
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stops?: TrainStopUncheckedUpdateManyWithoutScheduleNestedInput
+  }
+
+  export type TrainScheduleCreateManyInput = {
+    id?: string
+    trainId: string
+    runningDays?: TrainScheduleCreaterunningDaysInput | $Enums.Weekday[]
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TrainScheduleUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    runningDays?: TrainScheduleUpdaterunningDaysInput | $Enums.Weekday[]
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TrainScheduleUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trainId?: StringFieldUpdateOperationsInput | string
+    runningDays?: TrainScheduleUpdaterunningDaysInput | $Enums.Weekday[]
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TrainStopCreateInput = {
+    id?: string
+    stopOrder: number
+    arrivalTime?: Date | string | null
+    departureTime?: Date | string | null
+    arrivalDayOffset?: number
+    departureDayOffset?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    schedule: TrainScheduleCreateNestedOneWithoutStopsInput
+    station: StationCreateNestedOneWithoutStopsInput
+  }
+
+  export type TrainStopUncheckedCreateInput = {
+    id?: string
+    scheduleId: string
+    stationId: string
+    stopOrder: number
+    arrivalTime?: Date | string | null
+    departureTime?: Date | string | null
+    arrivalDayOffset?: number
+    departureDayOffset?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TrainStopUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stopOrder?: IntFieldUpdateOperationsInput | number
+    arrivalTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    departureTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arrivalDayOffset?: IntFieldUpdateOperationsInput | number
+    departureDayOffset?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    schedule?: TrainScheduleUpdateOneRequiredWithoutStopsNestedInput
+    station?: StationUpdateOneRequiredWithoutStopsNestedInput
+  }
+
+  export type TrainStopUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    scheduleId?: StringFieldUpdateOperationsInput | string
+    stationId?: StringFieldUpdateOperationsInput | string
+    stopOrder?: IntFieldUpdateOperationsInput | number
+    arrivalTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    departureTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arrivalDayOffset?: IntFieldUpdateOperationsInput | number
+    departureDayOffset?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TrainStopCreateManyInput = {
+    id?: string
+    scheduleId: string
+    stationId: string
+    stopOrder: number
+    arrivalTime?: Date | string | null
+    departureTime?: Date | string | null
+    arrivalDayOffset?: number
+    departureDayOffset?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TrainStopUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stopOrder?: IntFieldUpdateOperationsInput | number
+    arrivalTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    departureTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arrivalDayOffset?: IntFieldUpdateOperationsInput | number
+    departureDayOffset?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TrainStopUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    scheduleId?: StringFieldUpdateOperationsInput | string
+    stationId?: StringFieldUpdateOperationsInput | string
+    stopOrder?: IntFieldUpdateOperationsInput | number
+    arrivalTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    departureTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arrivalDayOffset?: IntFieldUpdateOperationsInput | number
+    departureDayOffset?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -6685,6 +12311,222 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type TrainStopListRelationFilter = {
+    every?: TrainStopWhereInput
+    some?: TrainStopWhereInput
+    none?: TrainStopWhereInput
+  }
+
+  export type TrainStopOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type StationCountOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    city?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type StationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    city?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type StationMinOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    city?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TrainScheduleListRelationFilter = {
+    every?: TrainScheduleWhereInput
+    some?: TrainScheduleWhereInput
+    none?: TrainScheduleWhereInput
+  }
+
+  export type TrainScheduleOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TrainCountOrderByAggregateInput = {
+    id?: SortOrder
+    trainNumber?: SortOrder
+    name?: SortOrder
+    trainType?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TrainMaxOrderByAggregateInput = {
+    id?: SortOrder
+    trainNumber?: SortOrder
+    name?: SortOrder
+    trainType?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TrainMinOrderByAggregateInput = {
+    id?: SortOrder
+    trainNumber?: SortOrder
+    name?: SortOrder
+    trainType?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumWeekdayNullableListFilter<$PrismaModel = never> = {
+    equals?: $Enums.Weekday[] | ListEnumWeekdayFieldRefInput<$PrismaModel> | null
+    has?: $Enums.Weekday | EnumWeekdayFieldRefInput<$PrismaModel> | null
+    hasEvery?: $Enums.Weekday[] | ListEnumWeekdayFieldRefInput<$PrismaModel>
+    hasSome?: $Enums.Weekday[] | ListEnumWeekdayFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
+  export type TrainScalarRelationFilter = {
+    is?: TrainWhereInput
+    isNot?: TrainWhereInput
+  }
+
+  export type TrainScheduleCountOrderByAggregateInput = {
+    id?: SortOrder
+    trainId?: SortOrder
+    runningDays?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TrainScheduleMaxOrderByAggregateInput = {
+    id?: SortOrder
+    trainId?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TrainScheduleMinOrderByAggregateInput = {
+    id?: SortOrder
+    trainId?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
+  export type TrainScheduleScalarRelationFilter = {
+    is?: TrainScheduleWhereInput
+    isNot?: TrainScheduleWhereInput
+  }
+
+  export type StationScalarRelationFilter = {
+    is?: StationWhereInput
+    isNot?: StationWhereInput
+  }
+
+  export type TrainStopScheduleIdStopOrderCompoundUniqueInput = {
+    scheduleId: string
+    stopOrder: number
+  }
+
+  export type TrainStopScheduleIdStationIdCompoundUniqueInput = {
+    scheduleId: string
+    stationId: string
+  }
+
+  export type TrainStopCountOrderByAggregateInput = {
+    id?: SortOrder
+    scheduleId?: SortOrder
+    stationId?: SortOrder
+    stopOrder?: SortOrder
+    arrivalTime?: SortOrder
+    departureTime?: SortOrder
+    arrivalDayOffset?: SortOrder
+    departureDayOffset?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TrainStopAvgOrderByAggregateInput = {
+    stopOrder?: SortOrder
+    arrivalDayOffset?: SortOrder
+    departureDayOffset?: SortOrder
+  }
+
+  export type TrainStopMaxOrderByAggregateInput = {
+    id?: SortOrder
+    scheduleId?: SortOrder
+    stationId?: SortOrder
+    stopOrder?: SortOrder
+    arrivalTime?: SortOrder
+    departureTime?: SortOrder
+    arrivalDayOffset?: SortOrder
+    departureDayOffset?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TrainStopMinOrderByAggregateInput = {
+    id?: SortOrder
+    scheduleId?: SortOrder
+    stationId?: SortOrder
+    stopOrder?: SortOrder
+    arrivalTime?: SortOrder
+    departureTime?: SortOrder
+    arrivalDayOffset?: SortOrder
+    departureDayOffset?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TrainStopSumOrderByAggregateInput = {
+    stopOrder?: SortOrder
+    arrivalDayOffset?: SortOrder
+    departureDayOffset?: SortOrder
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
   export type SessionCreateNestedManyWithoutUserInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -6815,6 +12657,191 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutAccountsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAccountsInput, UserUpdateWithoutAccountsInput>, UserUncheckedUpdateWithoutAccountsInput>
+  }
+
+  export type TrainStopCreateNestedManyWithoutStationInput = {
+    create?: XOR<TrainStopCreateWithoutStationInput, TrainStopUncheckedCreateWithoutStationInput> | TrainStopCreateWithoutStationInput[] | TrainStopUncheckedCreateWithoutStationInput[]
+    connectOrCreate?: TrainStopCreateOrConnectWithoutStationInput | TrainStopCreateOrConnectWithoutStationInput[]
+    createMany?: TrainStopCreateManyStationInputEnvelope
+    connect?: TrainStopWhereUniqueInput | TrainStopWhereUniqueInput[]
+  }
+
+  export type TrainStopUncheckedCreateNestedManyWithoutStationInput = {
+    create?: XOR<TrainStopCreateWithoutStationInput, TrainStopUncheckedCreateWithoutStationInput> | TrainStopCreateWithoutStationInput[] | TrainStopUncheckedCreateWithoutStationInput[]
+    connectOrCreate?: TrainStopCreateOrConnectWithoutStationInput | TrainStopCreateOrConnectWithoutStationInput[]
+    createMany?: TrainStopCreateManyStationInputEnvelope
+    connect?: TrainStopWhereUniqueInput | TrainStopWhereUniqueInput[]
+  }
+
+  export type TrainStopUpdateManyWithoutStationNestedInput = {
+    create?: XOR<TrainStopCreateWithoutStationInput, TrainStopUncheckedCreateWithoutStationInput> | TrainStopCreateWithoutStationInput[] | TrainStopUncheckedCreateWithoutStationInput[]
+    connectOrCreate?: TrainStopCreateOrConnectWithoutStationInput | TrainStopCreateOrConnectWithoutStationInput[]
+    upsert?: TrainStopUpsertWithWhereUniqueWithoutStationInput | TrainStopUpsertWithWhereUniqueWithoutStationInput[]
+    createMany?: TrainStopCreateManyStationInputEnvelope
+    set?: TrainStopWhereUniqueInput | TrainStopWhereUniqueInput[]
+    disconnect?: TrainStopWhereUniqueInput | TrainStopWhereUniqueInput[]
+    delete?: TrainStopWhereUniqueInput | TrainStopWhereUniqueInput[]
+    connect?: TrainStopWhereUniqueInput | TrainStopWhereUniqueInput[]
+    update?: TrainStopUpdateWithWhereUniqueWithoutStationInput | TrainStopUpdateWithWhereUniqueWithoutStationInput[]
+    updateMany?: TrainStopUpdateManyWithWhereWithoutStationInput | TrainStopUpdateManyWithWhereWithoutStationInput[]
+    deleteMany?: TrainStopScalarWhereInput | TrainStopScalarWhereInput[]
+  }
+
+  export type TrainStopUncheckedUpdateManyWithoutStationNestedInput = {
+    create?: XOR<TrainStopCreateWithoutStationInput, TrainStopUncheckedCreateWithoutStationInput> | TrainStopCreateWithoutStationInput[] | TrainStopUncheckedCreateWithoutStationInput[]
+    connectOrCreate?: TrainStopCreateOrConnectWithoutStationInput | TrainStopCreateOrConnectWithoutStationInput[]
+    upsert?: TrainStopUpsertWithWhereUniqueWithoutStationInput | TrainStopUpsertWithWhereUniqueWithoutStationInput[]
+    createMany?: TrainStopCreateManyStationInputEnvelope
+    set?: TrainStopWhereUniqueInput | TrainStopWhereUniqueInput[]
+    disconnect?: TrainStopWhereUniqueInput | TrainStopWhereUniqueInput[]
+    delete?: TrainStopWhereUniqueInput | TrainStopWhereUniqueInput[]
+    connect?: TrainStopWhereUniqueInput | TrainStopWhereUniqueInput[]
+    update?: TrainStopUpdateWithWhereUniqueWithoutStationInput | TrainStopUpdateWithWhereUniqueWithoutStationInput[]
+    updateMany?: TrainStopUpdateManyWithWhereWithoutStationInput | TrainStopUpdateManyWithWhereWithoutStationInput[]
+    deleteMany?: TrainStopScalarWhereInput | TrainStopScalarWhereInput[]
+  }
+
+  export type TrainScheduleCreateNestedManyWithoutTrainInput = {
+    create?: XOR<TrainScheduleCreateWithoutTrainInput, TrainScheduleUncheckedCreateWithoutTrainInput> | TrainScheduleCreateWithoutTrainInput[] | TrainScheduleUncheckedCreateWithoutTrainInput[]
+    connectOrCreate?: TrainScheduleCreateOrConnectWithoutTrainInput | TrainScheduleCreateOrConnectWithoutTrainInput[]
+    createMany?: TrainScheduleCreateManyTrainInputEnvelope
+    connect?: TrainScheduleWhereUniqueInput | TrainScheduleWhereUniqueInput[]
+  }
+
+  export type TrainScheduleUncheckedCreateNestedManyWithoutTrainInput = {
+    create?: XOR<TrainScheduleCreateWithoutTrainInput, TrainScheduleUncheckedCreateWithoutTrainInput> | TrainScheduleCreateWithoutTrainInput[] | TrainScheduleUncheckedCreateWithoutTrainInput[]
+    connectOrCreate?: TrainScheduleCreateOrConnectWithoutTrainInput | TrainScheduleCreateOrConnectWithoutTrainInput[]
+    createMany?: TrainScheduleCreateManyTrainInputEnvelope
+    connect?: TrainScheduleWhereUniqueInput | TrainScheduleWhereUniqueInput[]
+  }
+
+  export type TrainScheduleUpdateManyWithoutTrainNestedInput = {
+    create?: XOR<TrainScheduleCreateWithoutTrainInput, TrainScheduleUncheckedCreateWithoutTrainInput> | TrainScheduleCreateWithoutTrainInput[] | TrainScheduleUncheckedCreateWithoutTrainInput[]
+    connectOrCreate?: TrainScheduleCreateOrConnectWithoutTrainInput | TrainScheduleCreateOrConnectWithoutTrainInput[]
+    upsert?: TrainScheduleUpsertWithWhereUniqueWithoutTrainInput | TrainScheduleUpsertWithWhereUniqueWithoutTrainInput[]
+    createMany?: TrainScheduleCreateManyTrainInputEnvelope
+    set?: TrainScheduleWhereUniqueInput | TrainScheduleWhereUniqueInput[]
+    disconnect?: TrainScheduleWhereUniqueInput | TrainScheduleWhereUniqueInput[]
+    delete?: TrainScheduleWhereUniqueInput | TrainScheduleWhereUniqueInput[]
+    connect?: TrainScheduleWhereUniqueInput | TrainScheduleWhereUniqueInput[]
+    update?: TrainScheduleUpdateWithWhereUniqueWithoutTrainInput | TrainScheduleUpdateWithWhereUniqueWithoutTrainInput[]
+    updateMany?: TrainScheduleUpdateManyWithWhereWithoutTrainInput | TrainScheduleUpdateManyWithWhereWithoutTrainInput[]
+    deleteMany?: TrainScheduleScalarWhereInput | TrainScheduleScalarWhereInput[]
+  }
+
+  export type TrainScheduleUncheckedUpdateManyWithoutTrainNestedInput = {
+    create?: XOR<TrainScheduleCreateWithoutTrainInput, TrainScheduleUncheckedCreateWithoutTrainInput> | TrainScheduleCreateWithoutTrainInput[] | TrainScheduleUncheckedCreateWithoutTrainInput[]
+    connectOrCreate?: TrainScheduleCreateOrConnectWithoutTrainInput | TrainScheduleCreateOrConnectWithoutTrainInput[]
+    upsert?: TrainScheduleUpsertWithWhereUniqueWithoutTrainInput | TrainScheduleUpsertWithWhereUniqueWithoutTrainInput[]
+    createMany?: TrainScheduleCreateManyTrainInputEnvelope
+    set?: TrainScheduleWhereUniqueInput | TrainScheduleWhereUniqueInput[]
+    disconnect?: TrainScheduleWhereUniqueInput | TrainScheduleWhereUniqueInput[]
+    delete?: TrainScheduleWhereUniqueInput | TrainScheduleWhereUniqueInput[]
+    connect?: TrainScheduleWhereUniqueInput | TrainScheduleWhereUniqueInput[]
+    update?: TrainScheduleUpdateWithWhereUniqueWithoutTrainInput | TrainScheduleUpdateWithWhereUniqueWithoutTrainInput[]
+    updateMany?: TrainScheduleUpdateManyWithWhereWithoutTrainInput | TrainScheduleUpdateManyWithWhereWithoutTrainInput[]
+    deleteMany?: TrainScheduleScalarWhereInput | TrainScheduleScalarWhereInput[]
+  }
+
+  export type TrainScheduleCreaterunningDaysInput = {
+    set: $Enums.Weekday[]
+  }
+
+  export type TrainCreateNestedOneWithoutSchedulesInput = {
+    create?: XOR<TrainCreateWithoutSchedulesInput, TrainUncheckedCreateWithoutSchedulesInput>
+    connectOrCreate?: TrainCreateOrConnectWithoutSchedulesInput
+    connect?: TrainWhereUniqueInput
+  }
+
+  export type TrainStopCreateNestedManyWithoutScheduleInput = {
+    create?: XOR<TrainStopCreateWithoutScheduleInput, TrainStopUncheckedCreateWithoutScheduleInput> | TrainStopCreateWithoutScheduleInput[] | TrainStopUncheckedCreateWithoutScheduleInput[]
+    connectOrCreate?: TrainStopCreateOrConnectWithoutScheduleInput | TrainStopCreateOrConnectWithoutScheduleInput[]
+    createMany?: TrainStopCreateManyScheduleInputEnvelope
+    connect?: TrainStopWhereUniqueInput | TrainStopWhereUniqueInput[]
+  }
+
+  export type TrainStopUncheckedCreateNestedManyWithoutScheduleInput = {
+    create?: XOR<TrainStopCreateWithoutScheduleInput, TrainStopUncheckedCreateWithoutScheduleInput> | TrainStopCreateWithoutScheduleInput[] | TrainStopUncheckedCreateWithoutScheduleInput[]
+    connectOrCreate?: TrainStopCreateOrConnectWithoutScheduleInput | TrainStopCreateOrConnectWithoutScheduleInput[]
+    createMany?: TrainStopCreateManyScheduleInputEnvelope
+    connect?: TrainStopWhereUniqueInput | TrainStopWhereUniqueInput[]
+  }
+
+  export type TrainScheduleUpdaterunningDaysInput = {
+    set?: $Enums.Weekday[]
+    push?: $Enums.Weekday | $Enums.Weekday[]
+  }
+
+  export type TrainUpdateOneRequiredWithoutSchedulesNestedInput = {
+    create?: XOR<TrainCreateWithoutSchedulesInput, TrainUncheckedCreateWithoutSchedulesInput>
+    connectOrCreate?: TrainCreateOrConnectWithoutSchedulesInput
+    upsert?: TrainUpsertWithoutSchedulesInput
+    connect?: TrainWhereUniqueInput
+    update?: XOR<XOR<TrainUpdateToOneWithWhereWithoutSchedulesInput, TrainUpdateWithoutSchedulesInput>, TrainUncheckedUpdateWithoutSchedulesInput>
+  }
+
+  export type TrainStopUpdateManyWithoutScheduleNestedInput = {
+    create?: XOR<TrainStopCreateWithoutScheduleInput, TrainStopUncheckedCreateWithoutScheduleInput> | TrainStopCreateWithoutScheduleInput[] | TrainStopUncheckedCreateWithoutScheduleInput[]
+    connectOrCreate?: TrainStopCreateOrConnectWithoutScheduleInput | TrainStopCreateOrConnectWithoutScheduleInput[]
+    upsert?: TrainStopUpsertWithWhereUniqueWithoutScheduleInput | TrainStopUpsertWithWhereUniqueWithoutScheduleInput[]
+    createMany?: TrainStopCreateManyScheduleInputEnvelope
+    set?: TrainStopWhereUniqueInput | TrainStopWhereUniqueInput[]
+    disconnect?: TrainStopWhereUniqueInput | TrainStopWhereUniqueInput[]
+    delete?: TrainStopWhereUniqueInput | TrainStopWhereUniqueInput[]
+    connect?: TrainStopWhereUniqueInput | TrainStopWhereUniqueInput[]
+    update?: TrainStopUpdateWithWhereUniqueWithoutScheduleInput | TrainStopUpdateWithWhereUniqueWithoutScheduleInput[]
+    updateMany?: TrainStopUpdateManyWithWhereWithoutScheduleInput | TrainStopUpdateManyWithWhereWithoutScheduleInput[]
+    deleteMany?: TrainStopScalarWhereInput | TrainStopScalarWhereInput[]
+  }
+
+  export type TrainStopUncheckedUpdateManyWithoutScheduleNestedInput = {
+    create?: XOR<TrainStopCreateWithoutScheduleInput, TrainStopUncheckedCreateWithoutScheduleInput> | TrainStopCreateWithoutScheduleInput[] | TrainStopUncheckedCreateWithoutScheduleInput[]
+    connectOrCreate?: TrainStopCreateOrConnectWithoutScheduleInput | TrainStopCreateOrConnectWithoutScheduleInput[]
+    upsert?: TrainStopUpsertWithWhereUniqueWithoutScheduleInput | TrainStopUpsertWithWhereUniqueWithoutScheduleInput[]
+    createMany?: TrainStopCreateManyScheduleInputEnvelope
+    set?: TrainStopWhereUniqueInput | TrainStopWhereUniqueInput[]
+    disconnect?: TrainStopWhereUniqueInput | TrainStopWhereUniqueInput[]
+    delete?: TrainStopWhereUniqueInput | TrainStopWhereUniqueInput[]
+    connect?: TrainStopWhereUniqueInput | TrainStopWhereUniqueInput[]
+    update?: TrainStopUpdateWithWhereUniqueWithoutScheduleInput | TrainStopUpdateWithWhereUniqueWithoutScheduleInput[]
+    updateMany?: TrainStopUpdateManyWithWhereWithoutScheduleInput | TrainStopUpdateManyWithWhereWithoutScheduleInput[]
+    deleteMany?: TrainStopScalarWhereInput | TrainStopScalarWhereInput[]
+  }
+
+  export type TrainScheduleCreateNestedOneWithoutStopsInput = {
+    create?: XOR<TrainScheduleCreateWithoutStopsInput, TrainScheduleUncheckedCreateWithoutStopsInput>
+    connectOrCreate?: TrainScheduleCreateOrConnectWithoutStopsInput
+    connect?: TrainScheduleWhereUniqueInput
+  }
+
+  export type StationCreateNestedOneWithoutStopsInput = {
+    create?: XOR<StationCreateWithoutStopsInput, StationUncheckedCreateWithoutStopsInput>
+    connectOrCreate?: StationCreateOrConnectWithoutStopsInput
+    connect?: StationWhereUniqueInput
+  }
+
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type TrainScheduleUpdateOneRequiredWithoutStopsNestedInput = {
+    create?: XOR<TrainScheduleCreateWithoutStopsInput, TrainScheduleUncheckedCreateWithoutStopsInput>
+    connectOrCreate?: TrainScheduleCreateOrConnectWithoutStopsInput
+    upsert?: TrainScheduleUpsertWithoutStopsInput
+    connect?: TrainScheduleWhereUniqueInput
+    update?: XOR<XOR<TrainScheduleUpdateToOneWithWhereWithoutStopsInput, TrainScheduleUpdateWithoutStopsInput>, TrainScheduleUncheckedUpdateWithoutStopsInput>
+  }
+
+  export type StationUpdateOneRequiredWithoutStopsNestedInput = {
+    create?: XOR<StationCreateWithoutStopsInput, StationUncheckedCreateWithoutStopsInput>
+    connectOrCreate?: StationCreateOrConnectWithoutStopsInput
+    upsert?: StationUpsertWithoutStopsInput
+    connect?: StationWhereUniqueInput
+    update?: XOR<XOR<StationUpdateToOneWithWhereWithoutStopsInput, StationUpdateWithoutStopsInput>, StationUncheckedUpdateWithoutStopsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -6962,6 +12989,33 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
   }
 
   export type SessionCreateWithoutUserInput = {
@@ -7219,6 +13273,342 @@ export namespace Prisma {
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
+  export type TrainStopCreateWithoutStationInput = {
+    id?: string
+    stopOrder: number
+    arrivalTime?: Date | string | null
+    departureTime?: Date | string | null
+    arrivalDayOffset?: number
+    departureDayOffset?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    schedule: TrainScheduleCreateNestedOneWithoutStopsInput
+  }
+
+  export type TrainStopUncheckedCreateWithoutStationInput = {
+    id?: string
+    scheduleId: string
+    stopOrder: number
+    arrivalTime?: Date | string | null
+    departureTime?: Date | string | null
+    arrivalDayOffset?: number
+    departureDayOffset?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TrainStopCreateOrConnectWithoutStationInput = {
+    where: TrainStopWhereUniqueInput
+    create: XOR<TrainStopCreateWithoutStationInput, TrainStopUncheckedCreateWithoutStationInput>
+  }
+
+  export type TrainStopCreateManyStationInputEnvelope = {
+    data: TrainStopCreateManyStationInput | TrainStopCreateManyStationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TrainStopUpsertWithWhereUniqueWithoutStationInput = {
+    where: TrainStopWhereUniqueInput
+    update: XOR<TrainStopUpdateWithoutStationInput, TrainStopUncheckedUpdateWithoutStationInput>
+    create: XOR<TrainStopCreateWithoutStationInput, TrainStopUncheckedCreateWithoutStationInput>
+  }
+
+  export type TrainStopUpdateWithWhereUniqueWithoutStationInput = {
+    where: TrainStopWhereUniqueInput
+    data: XOR<TrainStopUpdateWithoutStationInput, TrainStopUncheckedUpdateWithoutStationInput>
+  }
+
+  export type TrainStopUpdateManyWithWhereWithoutStationInput = {
+    where: TrainStopScalarWhereInput
+    data: XOR<TrainStopUpdateManyMutationInput, TrainStopUncheckedUpdateManyWithoutStationInput>
+  }
+
+  export type TrainStopScalarWhereInput = {
+    AND?: TrainStopScalarWhereInput | TrainStopScalarWhereInput[]
+    OR?: TrainStopScalarWhereInput[]
+    NOT?: TrainStopScalarWhereInput | TrainStopScalarWhereInput[]
+    id?: StringFilter<"TrainStop"> | string
+    scheduleId?: StringFilter<"TrainStop"> | string
+    stationId?: StringFilter<"TrainStop"> | string
+    stopOrder?: IntFilter<"TrainStop"> | number
+    arrivalTime?: DateTimeNullableFilter<"TrainStop"> | Date | string | null
+    departureTime?: DateTimeNullableFilter<"TrainStop"> | Date | string | null
+    arrivalDayOffset?: IntFilter<"TrainStop"> | number
+    departureDayOffset?: IntFilter<"TrainStop"> | number
+    createdAt?: DateTimeFilter<"TrainStop"> | Date | string
+    updatedAt?: DateTimeFilter<"TrainStop"> | Date | string
+  }
+
+  export type TrainScheduleCreateWithoutTrainInput = {
+    id?: string
+    runningDays?: TrainScheduleCreaterunningDaysInput | $Enums.Weekday[]
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    stops?: TrainStopCreateNestedManyWithoutScheduleInput
+  }
+
+  export type TrainScheduleUncheckedCreateWithoutTrainInput = {
+    id?: string
+    runningDays?: TrainScheduleCreaterunningDaysInput | $Enums.Weekday[]
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    stops?: TrainStopUncheckedCreateNestedManyWithoutScheduleInput
+  }
+
+  export type TrainScheduleCreateOrConnectWithoutTrainInput = {
+    where: TrainScheduleWhereUniqueInput
+    create: XOR<TrainScheduleCreateWithoutTrainInput, TrainScheduleUncheckedCreateWithoutTrainInput>
+  }
+
+  export type TrainScheduleCreateManyTrainInputEnvelope = {
+    data: TrainScheduleCreateManyTrainInput | TrainScheduleCreateManyTrainInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TrainScheduleUpsertWithWhereUniqueWithoutTrainInput = {
+    where: TrainScheduleWhereUniqueInput
+    update: XOR<TrainScheduleUpdateWithoutTrainInput, TrainScheduleUncheckedUpdateWithoutTrainInput>
+    create: XOR<TrainScheduleCreateWithoutTrainInput, TrainScheduleUncheckedCreateWithoutTrainInput>
+  }
+
+  export type TrainScheduleUpdateWithWhereUniqueWithoutTrainInput = {
+    where: TrainScheduleWhereUniqueInput
+    data: XOR<TrainScheduleUpdateWithoutTrainInput, TrainScheduleUncheckedUpdateWithoutTrainInput>
+  }
+
+  export type TrainScheduleUpdateManyWithWhereWithoutTrainInput = {
+    where: TrainScheduleScalarWhereInput
+    data: XOR<TrainScheduleUpdateManyMutationInput, TrainScheduleUncheckedUpdateManyWithoutTrainInput>
+  }
+
+  export type TrainScheduleScalarWhereInput = {
+    AND?: TrainScheduleScalarWhereInput | TrainScheduleScalarWhereInput[]
+    OR?: TrainScheduleScalarWhereInput[]
+    NOT?: TrainScheduleScalarWhereInput | TrainScheduleScalarWhereInput[]
+    id?: StringFilter<"TrainSchedule"> | string
+    trainId?: StringFilter<"TrainSchedule"> | string
+    runningDays?: EnumWeekdayNullableListFilter<"TrainSchedule">
+    isActive?: BoolFilter<"TrainSchedule"> | boolean
+    createdAt?: DateTimeFilter<"TrainSchedule"> | Date | string
+    updatedAt?: DateTimeFilter<"TrainSchedule"> | Date | string
+  }
+
+  export type TrainCreateWithoutSchedulesInput = {
+    id?: string
+    trainNumber: string
+    name: string
+    trainType: string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TrainUncheckedCreateWithoutSchedulesInput = {
+    id?: string
+    trainNumber: string
+    name: string
+    trainType: string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TrainCreateOrConnectWithoutSchedulesInput = {
+    where: TrainWhereUniqueInput
+    create: XOR<TrainCreateWithoutSchedulesInput, TrainUncheckedCreateWithoutSchedulesInput>
+  }
+
+  export type TrainStopCreateWithoutScheduleInput = {
+    id?: string
+    stopOrder: number
+    arrivalTime?: Date | string | null
+    departureTime?: Date | string | null
+    arrivalDayOffset?: number
+    departureDayOffset?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    station: StationCreateNestedOneWithoutStopsInput
+  }
+
+  export type TrainStopUncheckedCreateWithoutScheduleInput = {
+    id?: string
+    stationId: string
+    stopOrder: number
+    arrivalTime?: Date | string | null
+    departureTime?: Date | string | null
+    arrivalDayOffset?: number
+    departureDayOffset?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TrainStopCreateOrConnectWithoutScheduleInput = {
+    where: TrainStopWhereUniqueInput
+    create: XOR<TrainStopCreateWithoutScheduleInput, TrainStopUncheckedCreateWithoutScheduleInput>
+  }
+
+  export type TrainStopCreateManyScheduleInputEnvelope = {
+    data: TrainStopCreateManyScheduleInput | TrainStopCreateManyScheduleInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TrainUpsertWithoutSchedulesInput = {
+    update: XOR<TrainUpdateWithoutSchedulesInput, TrainUncheckedUpdateWithoutSchedulesInput>
+    create: XOR<TrainCreateWithoutSchedulesInput, TrainUncheckedCreateWithoutSchedulesInput>
+    where?: TrainWhereInput
+  }
+
+  export type TrainUpdateToOneWithWhereWithoutSchedulesInput = {
+    where?: TrainWhereInput
+    data: XOR<TrainUpdateWithoutSchedulesInput, TrainUncheckedUpdateWithoutSchedulesInput>
+  }
+
+  export type TrainUpdateWithoutSchedulesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trainNumber?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    trainType?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TrainUncheckedUpdateWithoutSchedulesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trainNumber?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    trainType?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TrainStopUpsertWithWhereUniqueWithoutScheduleInput = {
+    where: TrainStopWhereUniqueInput
+    update: XOR<TrainStopUpdateWithoutScheduleInput, TrainStopUncheckedUpdateWithoutScheduleInput>
+    create: XOR<TrainStopCreateWithoutScheduleInput, TrainStopUncheckedCreateWithoutScheduleInput>
+  }
+
+  export type TrainStopUpdateWithWhereUniqueWithoutScheduleInput = {
+    where: TrainStopWhereUniqueInput
+    data: XOR<TrainStopUpdateWithoutScheduleInput, TrainStopUncheckedUpdateWithoutScheduleInput>
+  }
+
+  export type TrainStopUpdateManyWithWhereWithoutScheduleInput = {
+    where: TrainStopScalarWhereInput
+    data: XOR<TrainStopUpdateManyMutationInput, TrainStopUncheckedUpdateManyWithoutScheduleInput>
+  }
+
+  export type TrainScheduleCreateWithoutStopsInput = {
+    id?: string
+    runningDays?: TrainScheduleCreaterunningDaysInput | $Enums.Weekday[]
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    train: TrainCreateNestedOneWithoutSchedulesInput
+  }
+
+  export type TrainScheduleUncheckedCreateWithoutStopsInput = {
+    id?: string
+    trainId: string
+    runningDays?: TrainScheduleCreaterunningDaysInput | $Enums.Weekday[]
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TrainScheduleCreateOrConnectWithoutStopsInput = {
+    where: TrainScheduleWhereUniqueInput
+    create: XOR<TrainScheduleCreateWithoutStopsInput, TrainScheduleUncheckedCreateWithoutStopsInput>
+  }
+
+  export type StationCreateWithoutStopsInput = {
+    id?: string
+    code: string
+    name: string
+    city: string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type StationUncheckedCreateWithoutStopsInput = {
+    id?: string
+    code: string
+    name: string
+    city: string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type StationCreateOrConnectWithoutStopsInput = {
+    where: StationWhereUniqueInput
+    create: XOR<StationCreateWithoutStopsInput, StationUncheckedCreateWithoutStopsInput>
+  }
+
+  export type TrainScheduleUpsertWithoutStopsInput = {
+    update: XOR<TrainScheduleUpdateWithoutStopsInput, TrainScheduleUncheckedUpdateWithoutStopsInput>
+    create: XOR<TrainScheduleCreateWithoutStopsInput, TrainScheduleUncheckedCreateWithoutStopsInput>
+    where?: TrainScheduleWhereInput
+  }
+
+  export type TrainScheduleUpdateToOneWithWhereWithoutStopsInput = {
+    where?: TrainScheduleWhereInput
+    data: XOR<TrainScheduleUpdateWithoutStopsInput, TrainScheduleUncheckedUpdateWithoutStopsInput>
+  }
+
+  export type TrainScheduleUpdateWithoutStopsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    runningDays?: TrainScheduleUpdaterunningDaysInput | $Enums.Weekday[]
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    train?: TrainUpdateOneRequiredWithoutSchedulesNestedInput
+  }
+
+  export type TrainScheduleUncheckedUpdateWithoutStopsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trainId?: StringFieldUpdateOperationsInput | string
+    runningDays?: TrainScheduleUpdaterunningDaysInput | $Enums.Weekday[]
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StationUpsertWithoutStopsInput = {
+    update: XOR<StationUpdateWithoutStopsInput, StationUncheckedUpdateWithoutStopsInput>
+    create: XOR<StationCreateWithoutStopsInput, StationUncheckedCreateWithoutStopsInput>
+    where?: StationWhereInput
+  }
+
+  export type StationUpdateToOneWithWhereWithoutStopsInput = {
+    where?: StationWhereInput
+    data: XOR<StationUpdateWithoutStopsInput, StationUncheckedUpdateWithoutStopsInput>
+  }
+
+  export type StationUpdateWithoutStopsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StationUncheckedUpdateWithoutStopsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type SessionCreateManyUserInput = {
     id?: string
     expiresAt: Date | string
@@ -7315,6 +13705,136 @@ export namespace Prisma {
     refreshTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     scope?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TrainStopCreateManyStationInput = {
+    id?: string
+    scheduleId: string
+    stopOrder: number
+    arrivalTime?: Date | string | null
+    departureTime?: Date | string | null
+    arrivalDayOffset?: number
+    departureDayOffset?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TrainStopUpdateWithoutStationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stopOrder?: IntFieldUpdateOperationsInput | number
+    arrivalTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    departureTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arrivalDayOffset?: IntFieldUpdateOperationsInput | number
+    departureDayOffset?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    schedule?: TrainScheduleUpdateOneRequiredWithoutStopsNestedInput
+  }
+
+  export type TrainStopUncheckedUpdateWithoutStationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    scheduleId?: StringFieldUpdateOperationsInput | string
+    stopOrder?: IntFieldUpdateOperationsInput | number
+    arrivalTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    departureTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arrivalDayOffset?: IntFieldUpdateOperationsInput | number
+    departureDayOffset?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TrainStopUncheckedUpdateManyWithoutStationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    scheduleId?: StringFieldUpdateOperationsInput | string
+    stopOrder?: IntFieldUpdateOperationsInput | number
+    arrivalTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    departureTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arrivalDayOffset?: IntFieldUpdateOperationsInput | number
+    departureDayOffset?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TrainScheduleCreateManyTrainInput = {
+    id?: string
+    runningDays?: TrainScheduleCreaterunningDaysInput | $Enums.Weekday[]
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TrainScheduleUpdateWithoutTrainInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    runningDays?: TrainScheduleUpdaterunningDaysInput | $Enums.Weekday[]
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stops?: TrainStopUpdateManyWithoutScheduleNestedInput
+  }
+
+  export type TrainScheduleUncheckedUpdateWithoutTrainInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    runningDays?: TrainScheduleUpdaterunningDaysInput | $Enums.Weekday[]
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stops?: TrainStopUncheckedUpdateManyWithoutScheduleNestedInput
+  }
+
+  export type TrainScheduleUncheckedUpdateManyWithoutTrainInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    runningDays?: TrainScheduleUpdaterunningDaysInput | $Enums.Weekday[]
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TrainStopCreateManyScheduleInput = {
+    id?: string
+    stationId: string
+    stopOrder: number
+    arrivalTime?: Date | string | null
+    departureTime?: Date | string | null
+    arrivalDayOffset?: number
+    departureDayOffset?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TrainStopUpdateWithoutScheduleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stopOrder?: IntFieldUpdateOperationsInput | number
+    arrivalTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    departureTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arrivalDayOffset?: IntFieldUpdateOperationsInput | number
+    departureDayOffset?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    station?: StationUpdateOneRequiredWithoutStopsNestedInput
+  }
+
+  export type TrainStopUncheckedUpdateWithoutScheduleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stationId?: StringFieldUpdateOperationsInput | string
+    stopOrder?: IntFieldUpdateOperationsInput | number
+    arrivalTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    departureTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arrivalDayOffset?: IntFieldUpdateOperationsInput | number
+    departureDayOffset?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TrainStopUncheckedUpdateManyWithoutScheduleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stationId?: StringFieldUpdateOperationsInput | string
+    stopOrder?: IntFieldUpdateOperationsInput | number
+    arrivalTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    departureTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    arrivalDayOffset?: IntFieldUpdateOperationsInput | number
+    departureDayOffset?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

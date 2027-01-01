@@ -8,18 +8,22 @@ import { trainRoutes } from "./modules/trains/routes.js";
 import { healthHandler } from "./modules/health/controller.js";
 import { errorHandler, notFoundHandler } from "./middleware/error-handler.js";
 import { requestContext } from "./middleware/request-context.js";
-import { rateLimiters } from "./middleware/rate-limit.js";
+
+export function parseTrustProxy(value) {
+  if (value === "false") return false;
+  if (value === "loopback") return value;
+  return Number(value);
+}
 
 export function createApp() {
   const app = express();
 
   app.disable("x-powered-by");
-  app.set("trust proxy", 1);
+  app.set("trust proxy", parseTrustProxy(env.TRUST_PROXY));
 
   app.use(requestContext);
   app.use(httpLogger);
   app.use(express.json({ limit: "1mb" }));
-  app.use(rateLimiters.auth);
 
   app.get("/health", healthHandler);
   authRoutes(app);

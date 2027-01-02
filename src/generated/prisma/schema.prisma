@@ -17,16 +17,29 @@ enum Weekday {
   SUNDAY
 }
 
+enum ReservationStatus {
+  HELD
+  CONFIRMED
+  CANCELLED
+  EXPIRED
+}
+
+enum BookingStatus {
+  CONFIRMED
+}
+
 model User {
-  id            String    @id @default(cuid())
-  name          String
-  email         String    @unique
-  emailVerified Boolean   @default(false)
-  image         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  sessions      Session[]
-  accounts      Account[]
+  id               String            @id @default(cuid())
+  name             String
+  email            String            @unique
+  emailVerified    Boolean           @default(false)
+  image            String?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  sessions         Session[]
+  accounts         Account[]
+  seatReservations SeatReservation[]
+  bookings         Booking[]
 }
 
 model Session {
@@ -103,8 +116,10 @@ model TrainSchedule {
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 
-  train Train       @relation(fields: [trainId], references: [id], onDelete: Cascade)
-  stops TrainStop[]
+  train    Train       @relation(fields: [trainId], references: [id], onDelete: Cascade)
+  stops    TrainStop[]
+  seats    Seat[]
+  bookings Booking[]
 
   @@index([trainId, isActive])
 }
@@ -121,10 +136,106 @@ model TrainStop {
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
 
-  schedule TrainSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
-  station  Station       @relation(fields: [stationId], references: [id], onDelete: Restrict)
+  schedule         TrainSchedule     @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  station          Station           @relation(fields: [stationId], references: [id], onDelete: Restrict)
+  fromReservations SeatReservation[] @relation("ReservationFromStop")
+  toReservations   SeatReservation[] @relation("ReservationToStop")
 
   @@unique([scheduleId, stopOrder])
   @@unique([scheduleId, stationId])
   @@index([stationId, scheduleId])
+}
+
+model SeatClass {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  name        String
+  description String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  seats Seat[]
+}
+
+model Seat {
+  id          String   @id @default(cuid())
+  scheduleId  String
+  seatClassId String
+  seatNumber  String
+  coachNumber String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  schedule     TrainSchedule     @relation(fields: [scheduleId], references: [id], onDelete: Restrict)
+  seatClass    SeatClass         @relation(fields: [seatClassId], references: [id], onDelete: Restrict)
+  reservations SeatReservation[]
+
+  @@unique([scheduleId, seatNumber])
+  @@unique([scheduleId, id])
+  @@index([scheduleId, seatClassId, isActive])
+  @@index([seatClassId])
+}
+
+model SeatReservation {
+  id            String            @id @default(cuid())
+  scheduleId    String
+  seatId        String
+  userId        String
+  bookingId     String?
+  serviceDate   DateTime          @db.Date
+  fromStopOrder Int
+  toStopOrder   Int
+  status        ReservationStatus @default(HELD)
+  holdExpiresAt DateTime?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  seat       Seat        @relation(fields: [scheduleId, seatId], references: [scheduleId, id], onDelete: Restrict)
+  user       User        @relation(fields: [userId], references: [id], onDelete: Restrict)
+  booking    Booking?    @relation(fields: [bookingId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  fromStop   TrainStop   @relation("ReservationFromStop", fields: [scheduleId, fromStopOrder], references: [scheduleId, stopOrder], onDelete: Restrict)
+  toStop     TrainStop   @relation("ReservationToStop", fields: [scheduleId, toStopOrder], references: [scheduleId, stopOrder], onDelete: Restrict)
+  passengers Passenger[]
+
+  @@unique([bookingId, id])
+  @@index([scheduleId, serviceDate, status])
+  @@index([userId, createdAt])
+  @@index([status, holdExpiresAt])
+  @@index([bookingId])
+}
+
+model Booking {
+  id               String        @id @default(cuid())
+  bookingReference String        @unique
+  userId           String
+  scheduleId       String
+  serviceDate      DateTime      @db.Date
+  status           BookingStatus @default(CONFIRMED)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  user         User              @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  schedule     TrainSchedule     @relation(fields: [scheduleId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  passengers   Passenger[]
+  reservations SeatReservation[]
+
+  @@index([userId, createdAt])
+  @@index([scheduleId, serviceDate])
+}
+
+model Passenger {
+  id                String @id @default(cuid())
+  bookingId         String
+  seatReservationId String
+  fullName          String
+  age               Int
+
+  booking         Booking         @relation(fields: [bookingId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  seatReservation SeatReservation @relation(fields: [bookingId, seatReservationId], references: [bookingId, id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([seatReservationId])
+  @@index([bookingId])
+  @@index([seatReservationId])
 }

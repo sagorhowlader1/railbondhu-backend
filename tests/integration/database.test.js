@@ -11,15 +11,15 @@ import { prisma } from "../../src/db/prisma.js";
 const require = createRequire(import.meta.url);
 const { PrismaClient } = require("../../src/generated/prisma/client.js");
 
-const REQUIRED_TABLES = ["User", "Session", "Account", "Verification"];
-const REQUIRED_MODELS = ["Account", "Session", "Station", "Train", "TrainSchedule", "TrainStop", "User", "Verification"];
+const REQUIRED_TABLES = ["User", "Session", "Account", "Verification", "Seat", "SeatClass", "SeatReservation"];
+const REQUIRED_MODELS = ["Account", "Booking", "Passenger", "Seat", "SeatClass", "SeatReservation", "Session", "Station", "Train", "TrainSchedule", "TrainStop", "User", "Verification"];
 
 afterAll(async () => {
   await prisma.$disconnect();
 });
 
-describe("local database integration (railbondhu)", () => {
-  it("initializes Prisma Client with the PrismaPg adapter and Better Auth models", () => {
+describe("local database integration (railbondhu_shadow)", () => {
+  it("initializes Prisma Client with the PrismaPg adapter and Better Auth and Seat Reservation models", () => {
     const adapter = new PrismaPg({ connectionString: "postgresql://u:p@127.0.0.1:5432/railbondhu" });
     const client = new PrismaClient({ adapter });
 
@@ -29,21 +29,21 @@ describe("local database integration (railbondhu)", () => {
     expect(prisma._engineConfig.adapter.constructor.name).toBe("PrismaPgAdapterFactory");
   });
 
-  it("connects to the local railbondhu database", async () => {
+  it("connects to the local railbondhu_shadow database", async () => {
     const rows = await prisma.$queryRaw`SELECT current_database() AS database, inet_server_addr()::text AS host, inet_server_port() AS port`;
 
     expect(rows).toHaveLength(1);
-    expect(rows[0].database).toBe("railbondhu");
+    expect(rows[0].database).toBe("railbondhu_shadow");
     const hostPart = rows[0].host.split("/")[0];
     expect(hostPart).toBe("127.0.0.1");
     expect(rows[0].port).toBe(5432);
   });
 
-  it("has all required Better Auth tables", async () => {
+  it("has all required Better Auth and seat reservation tables", async () => {
     const rows = await prisma.$queryRaw`
       SELECT table_name
       FROM information_schema.tables
-      WHERE table_schema = 'public' AND table_name IN ('User', 'Session', 'Account', 'Verification')
+      WHERE table_schema = 'public' AND table_name IN ('User', 'Session', 'Account', 'Verification', 'Seat', 'SeatClass', 'SeatReservation')
     `;
 
     expect(rows.map((row) => row.table_name).sort()).toEqual([...REQUIRED_TABLES].sort());

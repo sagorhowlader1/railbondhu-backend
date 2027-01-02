@@ -63,6 +63,7 @@ export const envSchema = z.object({
   BETTER_AUTH_URL: z.string().url(),
   FRONTEND_URL: z.string().url(),
   PAYMENT_MODE: z.enum(["sandbox", "live"]).default("sandbox"),
+  CRON_SECRET: z.string().min(16).optional(),
   DB_POOL_MAX: strictInteger({ min: 1, max: 100 }).default(10),
   DB_POOL_CONNECTION_TIMEOUT_MS: strictInteger({ min: 0, max: 120000 }).default(10000),
   DB_POOL_IDLE_TIMEOUT_MS: strictInteger({ min: 0, max: 600000 }).default(30000),

@@ -208,6 +208,61 @@ exports.Prisma.TrainStopScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.SeatClassScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  description: 'description',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SeatScalarFieldEnum = {
+  id: 'id',
+  scheduleId: 'scheduleId',
+  seatClassId: 'seatClassId',
+  seatNumber: 'seatNumber',
+  coachNumber: 'coachNumber',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SeatReservationScalarFieldEnum = {
+  id: 'id',
+  scheduleId: 'scheduleId',
+  seatId: 'seatId',
+  userId: 'userId',
+  bookingId: 'bookingId',
+  serviceDate: 'serviceDate',
+  fromStopOrder: 'fromStopOrder',
+  toStopOrder: 'toStopOrder',
+  status: 'status',
+  holdExpiresAt: 'holdExpiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.BookingScalarFieldEnum = {
+  id: 'id',
+  bookingReference: 'bookingReference',
+  userId: 'userId',
+  scheduleId: 'scheduleId',
+  serviceDate: 'serviceDate',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PassengerScalarFieldEnum = {
+  id: 'id',
+  bookingId: 'bookingId',
+  seatReservationId: 'seatReservationId',
+  fullName: 'fullName',
+  age: 'age'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -232,6 +287,17 @@ exports.Weekday = exports.$Enums.Weekday = {
   SUNDAY: 'SUNDAY'
 };
 
+exports.ReservationStatus = exports.$Enums.ReservationStatus = {
+  HELD: 'HELD',
+  CONFIRMED: 'CONFIRMED',
+  CANCELLED: 'CANCELLED',
+  EXPIRED: 'EXPIRED'
+};
+
+exports.BookingStatus = exports.$Enums.BookingStatus = {
+  CONFIRMED: 'CONFIRMED'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Session: 'Session',
@@ -240,7 +306,12 @@ exports.Prisma.ModelName = {
   Station: 'Station',
   Train: 'Train',
   TrainSchedule: 'TrainSchedule',
-  TrainStop: 'TrainStop'
+  TrainStop: 'TrainStop',
+  SeatClass: 'SeatClass',
+  Seat: 'Seat',
+  SeatReservation: 'SeatReservation',
+  Booking: 'Booking',
+  Passenger: 'Passenger'
 };
 
 /**

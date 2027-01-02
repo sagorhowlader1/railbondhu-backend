@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@better-auth/prisma-adapter": "1.7.32",
+    "@paralleldrive/cuid2": "2.3.1",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
     "@prisma/client-runtime-utils": "7.10.1",
